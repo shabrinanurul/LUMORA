@@ -1,0 +1,140 @@
+/* =========================================
+   4. RESPONSIVE DESIGN
+========================================= */
+
+/* Tablet */
+
+@media (max-width: 900px) {
+
+    .home-page .hero {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .home-page .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .home-page .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .home-page .about-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    /* Login & Register */
+
+    .auth-page {
+        padding: 25px 15px;
+    }
+
+    .auth-page .auth-card {
+        padding: 30px 23px;
+    }
+
+    .auth-page .editorial {
+        display: none;
+    }
+
+    .auth-page .brand h1 {
+        font-size: 27px;
+    }
+
+    .auth-page .page-footer {
+        position: relative;
+        margin-top: 25px;
+        bottom: auto;
+    }
+
+    .home-page .hero {
+        padding: 55px 5%;
+    }
+
+    .home-page .hero-image > img {
+        height: 280px;
+    }
+
+    .home-page .hero-stats {
+        gap: 15px;
+    }
+
+    .home-page .hero-stats h3 {
+        font-size: 16px;
+    }
+
+    .home-page .category-section {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 25px 5%;
+    }
+
+    .home-page .gallery-section {
+        padding: 60px 5%;
+    }
+
+    .home-page .gallery-grid,
+    .home-page .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .home-page .gallery-note {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .home-page .note-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .home-page .about-section {
+        padding: 60px 5%;
+    }
+
+    .home-page .quote-section h2 {
+        font-size: 23px;
+    }
+
+    .home-page .modal-content {
+        grid-template-columns: 1fr;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .home-page .modal-image {
+        min-height: 220px;
+        max-height: 260px;
+    }
+
+    .home-page .modal-info {
+        padding: 25px;
+    }
+
+    .home-page .footer-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+    }
+
+    .home-page .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .home-page .footer-bottom {
+        flex-direction: column;
+        line-height: 1.7;
+    }
+
+    /* Detail Page */
+
+    .detail-page .close-lightbox {
+        top: 15px;
+        right: 20px;
+    }
+}

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600">
+  <defs>
+    <linearGradient id="wall" x2="0" y2="1">
+      <stop stop-color="#f2eee7"/>
+      <stop offset="1" stop-color="#ddd4c8"/>
+    </linearGradient>
+    <linearGradient id="canvas" x2="0" y2="1">
+      <stop stop-color="#b9d1c9"/>
+      <stop offset=".52" stop-color="#e9c28d"/>
+      <stop offset="1" stop-color="#536b5f"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="600" fill="url(#wall)"/>
+  <path d="M0 487h900v113H0z" fill="#c7b9a7"/>
+  <path d="M0 487h900" stroke="#ab9984" stroke-width="5"/>
+  <rect x="232" y="58" width="436" height="412" rx="4" fill="#78624b"/>
+  <rect x="249" y="75" width="402" height="378" fill="#faf7ef"/>
+  <rect x="269" y="95" width="362" height="338" fill="url(#canvas)"/>
+  <circle cx="523" cy="193" r="43" fill="#f3d996"/>
+  <path d="m269 333 91-104 78 78 66-54 127 119v61H269z" fill="#768b77"/>
+  <path d="m269 362 110-71 83 63 75-39 94 52v66H269z" fill="#536c5f"/>
+  <path d="M214 471h472" stroke="#685540" stroke-width="12" stroke-linecap="round"/>
+  <path d="m391 472-54 77m173-77 54 77" stroke="#685540" stroke-width="12" stroke-linecap="round"/>
+  <path d="M92 180v180m-25-152h50m-50 38h50m-50 38h50" stroke="#a98f72" stroke-width="7" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title description">
+  <title id="title">Harmoni Senja</title>
+  <desc id="description">Lanskap senja dengan matahari keemasan, bukit berlapis, dan danau tenang.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0.15" y2="1">
+      <stop offset="0" stop-color="#302e55"/>
+      <stop offset=".48" stop-color="#a44f68"/>
+      <stop offset="1" stop-color="#f2a568"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d88770"/>
+      <stop offset="1" stop-color="#343b58"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff1b3"/>
+      <stop offset="1" stop-color="#f7b76f"/>
+    </linearGradient>
+    <filter id="soft-glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="900" fill="url(#sky)"/>
+  <circle cx="835" cy="365" r="115" fill="#ffd994" opacity=".28" filter="url(#soft-glow)"/>
+  <circle cx="835" cy="365" r="78" fill="url(#sun)"/>
+  <path d="M0 525 155 410l118 84 166-189 159 166 119-105 136 151 134-131 213 161v353H0Z" fill="#5e4563" opacity=".8"/>
+  <path d="m0 590 168-91 128 83 180-143 134 122 142-88 132 89 139-119 177 115v342H0Z" fill="#393c59"/>
+  <path d="M0 610c180-28 320-12 480 8s316 16 462-3 194-15 258-8v293H0Z" fill="url(#water)"/>
+  <path d="M0 616c185 16 310 23 475 9 170-14 283-15 421 2 118 14 216 12 304 2" fill="none" stroke="#f4c18b" stroke-width="5" opacity=".62"/>
+  <path d="M650 640c106-12 210-8 330 4" fill="none" stroke="#ffd99e" stroke-width="8" stroke-linecap="round" opacity=".72"/>
+  <path d="M715 674c92-8 166-5 245 5" fill="none" stroke="#f4bc8c" stroke-width="5" stroke-linecap="round" opacity=".58"/>
+  <path d="M0 773c150-16 273-10 397 5m105 17c136-10 231-8 349 4m114-21c82-5 150-3 235 8" fill="none" stroke="#bd8290" stroke-width="4" stroke-linecap="round" opacity=".56"/>
+  <path d="M0 845c188-12 292-9 438 6m190 8c120-10 248-7 374 5m82-13c41-2 77 0 116 5" fill="none" stroke="#d69791" stroke-width="3" stroke-linecap="round" opacity=".48"/>
+  <path d="M0 0h1200v900H0Z" fill="none" stroke="#f6dfc4" stroke-width="24" opacity=".12"/>
+</svg>

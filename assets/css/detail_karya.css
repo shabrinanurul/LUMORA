@@ -1,0 +1,880 @@
+.detail-page {
+    background: #f8f8f7;
+    color: #24211f;
+}
+
+.detail-page main {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 clamp(24px, 6.25vw, 90px) 72px;
+}
+
+.detail-page .detail-toolbar {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid #e9e7e4;
+}
+
+.detail-page .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    color: #76716d;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.detail-page .breadcrumb a {
+    color: #55504b;
+    transition: color 0.2s ease;
+}
+
+.detail-page .breadcrumb a:hover {
+    color: #9a7556;
+}
+
+.detail-page .breadcrumb strong {
+    color: #282421;
+    font-weight: 600;
+}
+
+.detail-page .toolbar-meta {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    color: #77716c;
+    font-size: 11px;
+    letter-spacing: 0.8px;
+    white-space: nowrap;
+}
+
+.detail-page .viewing-mode {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: #efeeec;
+    color: #57514d;
+    letter-spacing: 0;
+}
+
+.detail-page .viewing-mode .material-symbols-outlined {
+    font-size: 14px;
+}
+
+.detail-page .detail-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.86fr);
+    align-items: start;
+    gap: 24px;
+}
+
+.detail-page .detail-main-column,
+.detail-page .detail-sidebar {
+    min-width: 0;
+}
+
+.detail-page .detail-sidebar {
+    display: grid;
+    gap: 16px;
+}
+
+.detail-page .artwork-card {
+    padding: 16px;
+    background: #f0f0ee;
+    border: 1px solid #ecebe8;
+}
+
+.detail-page .artwork-frame {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    padding: 11px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(37, 32, 27, 0.1);
+}
+
+.detail-page .artwork-frame img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    cursor: zoom-in;
+    transition: transform 0.3s ease;
+}
+
+.detail-page .artwork-frame img:hover {
+    transform: scale(1.015);
+}
+
+.detail-page .artwork-caption {
+    display: grid;
+    justify-items: center;
+    gap: 3px;
+    width: fit-content;
+    max-width: 100%;
+    margin: 13px auto 0;
+    padding: 7px 18px;
+    background: #e9e8e6;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.detail-page .artwork-caption strong {
+    font-family: var(--serif);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.detail-page .artwork-caption span {
+    color: #716b65;
+    font-size: 10px;
+    letter-spacing: 0.8px;
+}
+
+.detail-page .specification-card,
+.detail-page .artist-panel,
+.detail-page .curatorial-panel,
+.detail-page .exhibition-panel {
+    background: #fff;
+    border: 1px solid #eeece9;
+    box-shadow: 0 4px 18px rgba(37, 32, 27, 0.035);
+}
+
+.detail-page .specification-card {
+    margin-top: 16px;
+    padding: 18px 20px 17px;
+}
+
+.detail-page .card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.detail-page .card-heading h2 {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0;
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.65px;
+    text-transform: uppercase;
+}
+
+.detail-page .card-heading > .material-symbols-outlined {
+    color: #78716c;
+    font-size: 15px;
+}
+
+.detail-page .specification-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 19px;
+}
+
+.detail-page .specification-item {
+    min-width: 0;
+}
+
+.detail-page .specification-item span,
+.detail-page .exhibition-detail > span,
+.detail-page .exhibition-location div > span,
+.detail-page .exhibition-meta div > span {
+    display: block;
+    margin-bottom: 5px;
+    color: #77716c;
+    font-size: 10px;
+    letter-spacing: 0.65px;
+    text-transform: uppercase;
+}
+
+.detail-page .specification-item strong {
+    display: block;
+    color: #26221f;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.detail-page .specification-item small {
+    display: block;
+    margin-top: 4px;
+    color: #99938d;
+    font-size: 11px;
+    line-height: 1.45;
+}
+
+.detail-page .palette-section {
+    margin-top: 17px;
+    padding-top: 12px;
+    border-top: 1px solid #efeeec;
+}
+
+.detail-page .palette-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 7px;
+    color: #6b655f;
+    font-size: 10px;
+}
+
+.detail-page .palette-heading span:first-child {
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.detail-page .palette-heading span:last-child {
+    text-align: right;
+}
+
+.detail-page .palette-bar {
+    display: flex;
+    overflow: hidden;
+    height: 7px;
+    border-radius: 10px;
+}
+
+.detail-page .palette-bar span:nth-child(1) {
+    width: 35%;
+    background: #f2a600;
+}
+
+.detail-page .palette-bar span:nth-child(2) {
+    width: 25%;
+    background: #8737df;
+}
+
+.detail-page .palette-bar span:nth-child(3) {
+    width: 20%;
+    background: #213b8f;
+}
+
+.detail-page .palette-bar span:nth-child(4) {
+    width: 20%;
+    background: #c77b36;
+}
+
+.detail-page .palette-labels {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 7px;
+    color: #817a74;
+    font-size: 9px;
+    line-height: 1.4;
+}
+
+.detail-page .palette-labels span:nth-child(n + 2) {
+    text-align: right;
+}
+
+.detail-page .artist-panel {
+    padding: 17px;
+}
+
+.detail-page .approval-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    max-width: 100%;
+    padding: 5px 8px;
+    border-radius: 20px;
+    background: #eeefec;
+    color: #4a5447;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.detail-page .approval-badge.sample {
+    background: #f2eee8;
+    color: #765d43;
+}
+
+.detail-page .approval-badge .material-symbols-outlined {
+    font-size: 14px;
+}
+
+.detail-page .access-label {
+    display: block;
+    margin-top: 6px;
+    color: #817b75;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.detail-page .category {
+    margin: 12px 0 5px;
+    color: #655f59;
+    font-size: 10px;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+}
+
+.detail-page h1 {
+    margin: 0 0 12px;
+    font-family: var(--serif);
+    font-size: clamp(34px, 3vw, 44px);
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+}
+
+.detail-page .artist-profile {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 11px;
+    background: #f2f1ef;
+}
+
+.detail-page .artist-avatar {
+    display: inline-flex;
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: #211d1a;
+    color: #fff;
+    font-size: 19px;
+}
+
+.detail-page .artist-profile-copy {
+    min-width: 0;
+}
+
+.detail-page .artist-profile-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+}
+
+.detail-page .artist-profile-heading strong {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.detail-page .artist-profile-heading span {
+    padding: 3px 6px;
+    border-radius: 3px;
+    background: #e3e1de;
+    color: #706a64;
+    font-size: 8px;
+}
+
+.detail-page .artist-profile-copy p {
+    margin-top: 5px;
+    color: #746e68;
+    font-size: 12px;
+    line-height: 1.55;
+}
+
+.detail-page .curatorial-panel {
+    padding: 18px;
+}
+
+.detail-page .curatorial-panel h2 {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 12px;
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.detail-page .curatorial-panel h2 .material-symbols-outlined,
+.detail-page .exhibition-panel h2 .material-symbols-outlined {
+    font-size: 16px;
+}
+
+.detail-page .curatorial-copy {
+    color: #5e5954;
+    font-size: 13px;
+    line-height: 1.72;
+}
+
+.detail-page .curatorial-panel blockquote {
+    margin-top: 14px;
+    padding: 12px;
+    background: #f3f2f0;
+}
+
+.detail-page .curatorial-panel blockquote p {
+    font-family: var(--serif);
+    font-size: 16px;
+    font-style: italic;
+    line-height: 1.55;
+}
+
+.detail-page .curatorial-panel blockquote cite {
+    display: block;
+    margin-top: 7px;
+    color: #817a74;
+    font-size: 9px;
+    font-style: normal;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.detail-page .exhibition-panel {
+    padding: 17px;
+}
+
+.detail-page .exhibition-panel .card-heading {
+    margin-bottom: 14px;
+}
+
+.detail-page .exhibition-panel h2 {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.detail-page .exhibition-status {
+    padding: 4px 7px;
+    border-radius: 12px;
+    background: #242b26;
+    color: #fff;
+    font-size: 9px;
+    white-space: nowrap;
+}
+
+.detail-page .exhibition-status::before {
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    margin-right: 4px;
+    border-radius: 50%;
+    background: #7cc38a;
+    content: "";
+    vertical-align: 1px;
+}
+
+.detail-page .exhibition-detail strong,
+.detail-page .exhibition-location strong,
+.detail-page .exhibition-meta strong {
+    display: block;
+    color: #302c28;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.detail-page .exhibition-location {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    padding: 10px;
+    background: #f2f1ef;
+}
+
+.detail-page .exhibition-location > .material-symbols-outlined {
+    color: #69635d;
+    font-size: 15px;
+}
+
+.detail-page .exhibition-location small {
+    display: block;
+    margin-top: 2px;
+    color: #8a847e;
+    font-size: 11px;
+}
+
+.detail-page .exhibition-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.detail-page .provenance-panel {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px;
+    background: #f1f0ee;
+    color: #69635d;
+}
+
+.detail-page .provenance-panel > .material-symbols-outlined {
+    flex: 0 0 auto;
+    font-size: 17px;
+}
+
+.detail-page .provenance-panel div {
+    min-width: 0;
+}
+
+.detail-page .provenance-panel div > span {
+    display: block;
+    margin-bottom: 3px;
+    font-size: 8px;
+    letter-spacing: 0.75px;
+}
+
+.detail-page .provenance-panel p {
+    color: #79736d;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.detail-page .provenance-panel > strong {
+    flex: 0 0 auto;
+    margin-left: auto;
+    font-size: 8px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.detail-page .footer {
+    padding: 60px 5% 25px;
+    background: #fff;
+    border-top: 1px solid #e5dfda;
+}
+
+.detail-page .footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 60px;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding-bottom: 45px;
+}
+
+.detail-page .footer-brand h2 {
+    margin-bottom: 15px;
+    font-family: var(--serif);
+    font-size: 27px;
+    font-weight: 500;
+}
+
+.detail-page .footer-brand p,
+.detail-page .footer-column p {
+    max-width: 430px;
+    color: var(--secondary);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.detail-page .footer-column {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.detail-page .footer-column h4 {
+    margin-bottom: 5px;
+    color: var(--secondary);
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.detail-page .footer-column a {
+    color: var(--secondary);
+    font-size: 12px;
+    transition: color 0.2s ease;
+}
+
+.detail-page .footer-column a:hover {
+    color: var(--primary);
+}
+
+.detail-page .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding-top: 22px;
+    border-top: 1px solid #e5dfda;
+    color: #817873;
+    font-size: 10px;
+}
+
+.detail-page .lightbox {
+    display: none;
+    position: fixed;
+    z-index: 1100;
+    inset: 0;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    background: rgba(20, 18, 16, 0.94);
+}
+
+.detail-page .lightbox img {
+    max-width: 92vw;
+    max-height: 90vh;
+    object-fit: contain;
+}
+
+.detail-page .close-lightbox {
+    position: absolute;
+    top: 18px;
+    right: 28px;
+    color: #fff;
+    font-size: 36px;
+    cursor: pointer;
+}
+
+@media (min-width: 1600px) {
+    .detail-page main {
+        max-width: 2200px;
+    }
+
+    .detail-page .detail-layout {
+        gap: clamp(30px, 2vw, 48px);
+    }
+
+    .detail-page .detail-sidebar {
+        gap: 20px;
+    }
+
+    .detail-page .toolbar-meta {
+        font-size: 11px;
+    }
+
+    .detail-page .breadcrumb {
+        font-size: 11px;
+    }
+
+    .detail-page .artist-panel,
+    .detail-page .curatorial-panel,
+    .detail-page .exhibition-panel {
+        padding: 22px;
+    }
+
+    .detail-page .approval-badge {
+        font-size: 10px;
+    }
+
+    .detail-page .access-label,
+    .detail-page .category {
+        font-size: 10px;
+    }
+
+    .detail-page h1 {
+        font-size: clamp(38px, 2.4vw, 58px);
+    }
+
+    .detail-page .artist-profile-heading strong,
+    .detail-page .exhibition-detail strong,
+    .detail-page .exhibition-location strong,
+    .detail-page .exhibition-meta strong {
+        font-size: 14px;
+    }
+
+    .detail-page .artist-profile-copy p,
+    .detail-page .curatorial-copy {
+        font-size: 14px;
+    }
+
+    .detail-page .curatorial-panel h2,
+    .detail-page .exhibition-panel h2 {
+        font-size: 20px;
+    }
+
+    .detail-page .curatorial-panel blockquote p {
+        font-size: 15px;
+    }
+
+    .detail-page .specification-card {
+        padding: 24px;
+    }
+
+    .detail-page .card-heading h2 {
+        font-size: 12px;
+    }
+
+    .detail-page .specification-item span,
+    .detail-page .exhibition-detail > span,
+    .detail-page .exhibition-location div > span,
+    .detail-page .exhibition-meta div > span {
+        font-size: 10px;
+    }
+
+    .detail-page .specification-item strong {
+        font-size: 14px;
+    }
+
+    .detail-page .specification-item small,
+    .detail-page .exhibition-location small {
+        font-size: 11px;
+    }
+
+}
+
+@media (max-width: 800px) {
+    .detail-page main {
+        padding-right: 6.25%;
+        padding-left: 6.25%;
+    }
+
+    .detail-page .detail-layout {
+        gap: 18px;
+    }
+
+    .detail-page .artwork-card {
+        padding: 11px;
+    }
+
+    .detail-page .specification-card {
+        padding: 14px 12px;
+    }
+
+    .detail-page .specification-grid {
+        gap: 8px;
+    }
+
+    .detail-page .specification-item span {
+        font-size: 9px;
+    }
+
+    .detail-page .specification-item strong {
+        font-size: 11px;
+    }
+
+    .detail-page .palette-labels {
+        font-size: 8px;
+    }
+
+    .detail-page .artist-panel,
+    .detail-page .curatorial-panel,
+    .detail-page .exhibition-panel {
+        padding: 13px;
+    }
+}
+
+@media (max-width: 720px) {
+    .detail-page .detail-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        padding: 10px 0;
+    }
+
+    .detail-page .toolbar-meta {
+        justify-content: flex-start;
+    }
+
+    .detail-page .detail-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .detail-page .detail-sidebar {
+        gap: 14px;
+    }
+
+    .detail-page .artist-panel,
+    .detail-page .curatorial-panel,
+    .detail-page .exhibition-panel {
+        padding: 18px;
+    }
+
+    .detail-page .artist-profile-copy p,
+    .detail-page .curatorial-copy,
+    .detail-page .exhibition-detail strong,
+    .detail-page .exhibition-location strong,
+    .detail-page .exhibition-meta strong {
+        font-size: 11px;
+    }
+
+    .detail-page .provenance-panel p {
+        font-size: 9px;
+    }
+}
+
+@media (max-width: 650px) {
+    .detail-page main {
+        padding: 0 18px 48px;
+    }
+
+    .detail-page .detail-toolbar {
+        margin-bottom: 18px;
+    }
+
+    .detail-page .toolbar-meta {
+        flex-wrap: wrap;
+        font-size: 9px;
+    }
+
+    .detail-page .artwork-card {
+        padding: 10px;
+    }
+
+    .detail-page .artwork-frame {
+        padding: 7px;
+    }
+
+    .detail-page .specification-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 14px;
+    }
+
+    .detail-page .specification-item span {
+        font-size: 9px;
+    }
+
+    .detail-page .specification-item strong {
+        font-size: 11px;
+    }
+
+    .detail-page .palette-labels {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+        font-size: 8px;
+    }
+
+    .detail-page .palette-labels span:nth-child(n + 2) {
+        text-align: left;
+    }
+
+    .detail-page .palette-labels span:nth-child(even) {
+        text-align: right;
+    }
+
+    .detail-page .footer-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .detail-page .footer-bottom {
+        flex-direction: column;
+        gap: 8px;
+        line-height: 1.8;
+    }
+
+    .detail-page .close-lightbox {
+        top: 10px;
+        right: 16px;
+    }
+}

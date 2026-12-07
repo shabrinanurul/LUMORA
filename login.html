@@ -1,0 +1,311 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | Lumora</title>
+
+    <script src="assets/js/localhost_redirect.js"></script>
+
+    <link rel="stylesheet" href="assets/css/global.css">
+    <link rel="stylesheet" href="assets/css/auth.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+</head>
+
+<body class="auth-page-body">
+    <div class="auth-page">
+
+    <div class="bg-decoration one"></div>
+    <div class="bg-decoration two"></div>
+
+    <div class="editorial top-left">
+        <span></span>
+        Archive Access Node — Vol. 04
+    </div>
+
+    <div class="editorial bottom-left">
+        Spatial Curation / Digital Gallery
+    </div>
+
+    <div class="editorial bottom-right">
+        Encrypted Identity Gateway
+    </div>
+
+    <div class="auth-card">
+
+        <!-- Brand -->
+        <div class="brand">
+
+            <div class="brand-logo">
+                <span>A.</span>
+            </div>
+
+            <div class="brand-small">
+                Contemporary Archives
+            </div>
+
+            <h1>Lumora</h1>
+
+            <p>
+                Sistem Publikasi & Pengelolaan Karya Seni
+            </p>
+
+        </div>
+
+        <!-- Role Selection -->
+        <div class="role-section">
+
+            <div class="role-tabs">
+
+                <button class="role-btn active"
+                    type="button"
+                    onclick="selectRole('public', this)">
+                    Pengunjung
+                </button>
+
+                <button class="role-btn"
+                    type="button"
+                    onclick="selectRole('artist', this)">
+                    Artist
+                </button>
+
+                <button class="role-btn"
+                    type="button"
+                    onclick="selectRole('admin', this)">
+                    Admin
+                </button>
+
+            </div>
+
+            <div class="role-banner">
+
+                <div class="role-info">
+                    <span class="material-symbols-outlined role-icon"
+                        id="roleIcon">
+                        visibility
+                    </span>
+
+                    <p id="roleDescription">
+                        Jelajahi berbagai koleksi karya seni Lumora.
+                    </p>
+                </div>
+
+                <span class="role-badge" id="roleBadge">
+                    Katalog Publik
+                </span>
+
+            </div>
+
+        </div>
+
+        <!-- Login Form -->
+        <form action="proses_login.php" method="POST">
+
+            <input type="hidden" name="redirect" id="redirect">
+            <input type="hidden" name="id_karya" id="id_karya">
+
+            <div id="loginError" class="login-error" role="alert" hidden></div>
+
+            <div class="form-group">
+
+                <div class="form-label">
+                    <label for="email">Email atau Username</label>
+                    <span>IDENTITAS TERDAFTAR</span>
+                </div>
+
+                <div class="input-wrapper">
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="nama@domain.com"
+                        required
+                    >
+
+                    <span class="material-symbols-outlined input-icon">
+                        alternate_email
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="form-group">
+
+                <div class="form-label">
+                    <label for="password">Kata Sandi</label>
+                </div>
+
+                <div class="input-wrapper">
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="••••••••••••"
+                        required
+                    >
+                    <input type="hidden" name="role" id="selectedRole" value="public">
+
+                    <button
+                        type="button"
+                        class="password-toggle"
+                        onclick="togglePassword()"
+                        id="toggleButton">
+                        Lihat
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="form-options">
+                <a href="#" onclick="alert('Fitur lupa sandi belum tersedia.'); return false;">
+                    Lupa Sandi?
+                </a>
+            </div>
+
+            <button type="submit" class="submit-btn" id="loginButton">
+                <span>Masuk sebagai Pengunjung</span>
+                <span class="material-symbols-outlined">arrow_forward</span>
+            </button>
+
+        </form>
+
+        <!-- Footer Links -->
+        <div class="auth-links">
+
+            <p>
+                Belum memiliki akses digital?
+                <a href="register.html">Registrasi Akun</a>
+            </p>
+
+            <a href="beranda.html" class="gallery-link">
+                <span class="material-symbols-outlined">
+                    palette
+                </span>
+                Jelajahi Preview Gallery Tanpa Login
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="page-footer">
+        Lumora Art Gallery • Jakarta • Indonesia
+    </div>
+
+</div>
+
+<script>
+    const params = new URLSearchParams(window.location.search);
+
+    document.getElementById("redirect").value =
+        params.get("redirect") || "";
+
+    document.getElementById("id_karya").value =
+        params.get("id") || "";
+
+    const roleData = {
+
+        public: {
+            description: "Jelajahi berbagai koleksi karya seni Lumora.",
+            badge: "Katalog Publik",
+            icon: "visibility",
+            button: "Masuk sebagai Pengunjung",
+            placeholder: "nama@domain.com"
+        },
+
+        artist: {
+            description: "Unggah karya seni dan pantau status moderasi karya.",
+            badge: "Akses Artist",
+            icon: "draw",
+            button: "Masuk ke Panel Artist",
+            placeholder: "artist@domain.com"
+        },
+
+        admin: {
+            description: "Kelola pengguna, kategori, dan moderasi karya seni.",
+            badge: "Akses Admin",
+            icon: "admin_panel_settings",
+            button: "Masuk ke Panel Admin",
+            placeholder: "admin@domain.com"
+        }
+
+    };
+
+    let selectedRole = "public";
+
+    function selectRole(role, button) {
+
+        selectedRole = role;
+        document.getElementById("selectedRole").value = role;
+
+        document.querySelectorAll(".role-btn").forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        const data = roleData[role];
+
+        document.getElementById("roleIcon").textContent = data.icon;
+        document.getElementById("roleDescription").textContent = data.description;
+        document.getElementById("roleBadge").textContent = data.badge;
+        document.getElementById("loginButton").innerHTML =
+            `<span>${data.button}</span>
+             <span class="material-symbols-outlined">arrow_forward</span>`;
+
+        document.getElementById("email").placeholder = data.placeholder;
+    }
+
+    function togglePassword() {
+
+        const password = document.getElementById("password");
+        const button = document.getElementById("toggleButton");
+
+        if (password.type === "password") {
+            password.type = "text";
+            button.textContent = "Sembunyikan";
+        } else {
+            password.type = "password";
+            button.textContent = "Lihat";
+        }
+
+    }
+
+    const loginErrors = {
+        required: "Lengkapi email, kata sandi, dan pilih jenis akun.",
+        invalid_email: "Format email tidak valid.",
+        invalid_role: "Jenis akun tidak valid. Silakan pilih kembali.",
+        system: "Login belum dapat diproses karena gangguan sistem. Silakan coba lagi."
+    };
+
+    const errorCode = params.get("error");
+    const loginError = document.getElementById("loginError");
+
+    if (Object.prototype.hasOwnProperty.call(loginErrors, errorCode)) {
+        loginError.textContent = loginErrors[errorCode];
+        loginError.hidden = false;
+    }
+
+    const requestedRole = params.get("role");
+    if (Object.prototype.hasOwnProperty.call(roleData, requestedRole)) {
+        const roleButton = document.querySelector(
+            `.role-btn[onclick="selectRole('${requestedRole}', this)"]`
+        );
+
+        if (roleButton) {
+            selectRole(requestedRole, roleButton);
+        }
+    }
+
+</script>
+
+</body>
+</html>

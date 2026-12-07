@@ -1,0 +1,523 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Galeri Karya Seni | Lumora</title>
+
+    <script src="assets/js/localhost_redirect.js"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/global.css">
+    <link rel="stylesheet" href="assets/css/galeri.css?v=20261207">
+    <link rel="stylesheet" href="assets/css/site_public.css?v=1">
+
+</head>
+
+<body class="gallery-page">
+
+    <!-- ================= HEADER ================= -->
+    <header class="site-header">
+        <div class="site-nav">
+
+            <a href="beranda.html" class="logo">
+                <span class="material-symbols-outlined">palette</span>
+                <span>Lumora</span>
+            </a>
+
+            <nav class="nav-menu">
+                <a href="beranda.html">Beranda</a>
+                <a href="galeri.html" class="active" aria-current="page">Galeri</a>
+                <a href="panduan_kurasi.html">Panduan Kurasi</a>
+            </nav>
+
+            <div class="nav-action">
+                <a href="login.html" class="login-link">Login</a>
+                <a href="register.html" class="register-link">Daftar</a>
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- ================= MAIN ================= -->
+    <main>
+
+        <!-- PAGE INTRODUCTION -->
+        <section class="intro-section">
+
+            <div class="intro-content">
+
+                <div class="eyebrow">
+                    <span></span>
+                    Arsip Terbuka • Koleksi Publik
+                </div>
+
+                <h1>Galeri Karya Seni</h1>
+
+                <p>
+                    Eksplorasi koleksi karya seni publik terkurasi
+                    dengan status moderasi <strong>Approved</strong>.
+                </p>
+
+            </div>
+
+            <div class="archive-counter">
+                <span class="material-symbols-outlined">verified</span>
+                <span id="results-count">
+                    Memuat karya terkurasi...
+                </span>
+            </div>
+
+        </section>
+
+
+        <!-- ================= SEARCH & FILTER ================= -->
+        <section class="filter-section">
+
+            <div class="filter-container">
+
+                <div class="search-wrapper">
+
+                    <div class="search-box">
+                        <span class="material-symbols-outlined">search</span>
+
+                        <input
+                            type="text"
+                            id="gallery-search"
+                            placeholder="Cari judul karya atau nama seniman..."
+                        >
+                    </div>
+
+                    <button type="button" id="search-btn" class="search-btn">
+                        Cari
+                    </button>
+
+                </div>
+
+
+                <div class="category-pills" id="category-pills">
+
+                    <button class="category-pill active" data-category="all">
+                        Semua
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ARTWORK GALLERY ================= -->
+        <section class="gallery-section">
+
+            <div class="gallery-container">
+
+                <div class="artworks-grid" id="artworks-grid" hidden>
+
+
+                    <!-- ARTWORK 1 -->
+                    <article
+                        class="art-card"
+                        data-id="1"
+                        data-artist="Seniman Contoh Lumora"
+                        data-category="Lukisan"
+                        data-desc="Harmoni Senja menggambarkan pertemuan cahaya matahari dengan garis cakrawala. Lapisan warna jingga, ungu, dan biru membentuk suasana tenang, sementara siluet perbukitan memberi kedalaman pada lanskap."
+                        data-dimension="120 x 90 cm"
+                        data-image="https://lh3.googleusercontent.com/aida-public/AB6AXuCSx_FCACtJ6MdCDABjJ-vmNqmhSEdVgeZe4Cpa7Yg3S2SqicgPwGCwVoht4onB4owa0aAONRJj5zJLoP32sa5U77VjM-fHKqWasCDrz5_LyADcbCNZuZhlzGPnU2NBZyq1COlL2KpEiQbbk8ojtFoMOBAZYZKz_DF3HuDLjLLlm52jzbTcJAghjf_zqex_o0bVj3ePo0VAKtKVJbvFB2zOxeSYHCjgdblSqHalRDQ"
+                        data-medium="Ilustrasi digital"
+                        data-title="Harmoni Senja"
+                        data-year="2024"
+                    >
+
+                        <div class="art-image">
+
+                            <img
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSx_FCACtJ6MdCDABjJ-vmNqmhSEdVgeZe4Cpa7Yg3S2SqicgPwGCwVoht4onB4owa0aAONRJj5zJLoP32sa5U77VjM-fHKqWasCDrz5_LyADcbCNZuZhlzGPnU2NBZyq1COlL2KpEiQbbk8ojtFoMOBAZYZKz_DF3HuDLjLLlm52jzbTcJAghjf_zqex_o0bVj3ePo0VAKtKVJbvFB2zOxeSYHCjgdblSqHalRDQ"
+                                alt="Harmoni Senja"
+                            >
+
+                            <span class="approved">
+                                <span class="material-symbols-outlined">palette</span>
+                                Karya Contoh
+                            </span>
+
+                            <span class="art-category">Lukisan</span>
+
+                        </div>
+
+
+                        <div class="art-info">
+
+                            <div class="art-meta">
+                                <span>Seniman Contoh Lumora</span>
+                                <span>2024</span>
+                            </div>
+
+                            <h2>Harmoni Senja</h2>
+
+                            <p>
+                                Lanskap senja berlapis yang menghadirkan suasana tenang dan hangat.
+                            </p>
+
+                            <div class="art-footer">
+
+                                <span>Ilustrasi digital</span>
+
+                                <a href="detail_karya.php?id=1" class="open-preview-btn">
+                                    Lihat Preview
+                                    <span class="material-symbols-outlined">arrow_forward</span>
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- ARTWORK 2 -->
+                    <article
+                        class="art-card"
+                        data-id="2"
+                        data-artist="Antonius Schmidt"
+                        data-category="Fotografi"
+                        data-desc="Studi arsitektur brutalis monokromatik yang meneliti hubungan bayangan tegas, kelengkungan beton sculptural, dan kekosongan ruang modern."
+                        data-dimension="100 x 75 cm"
+                        data-image="https://lh3.googleusercontent.com/aida-public/AB6AXuCaOBby_iqr3mosam4cOGH6S019BJeWNLL5lpmLcJVUgsVlHk2BT8UpIeThsaSF_uU65cmC_JxXofEUi6LoVHDm7jUkAJP56LlszWvubQFys27Rkmz1yPSONgXUxNXNbhRHepgPu6vColV4xwMdE_AHBxwGzy-mCbRkZhxTHNE-WDKkfRHeir0b5dEpgRrb11lzflf0OeIe2K9sq9ELL8C8VkL51Zx1proQ0byPH74"
+                        data-medium="Archival Pigment Print"
+                        data-title="Struktur Monolitik"
+                        data-year="2023"
+                    >
+
+                        <div class="art-image">
+
+                            <img
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaOBby_iqr3mosam4cOGH6S019BJeWNLL5lpmLcJVUgsVlHk2BT8UpIeThsaSF_uU65cmC_JxXofEUi6LoVHDm7jUkAJP56LlszWvubQFys27Rkmz1yPSONgXUxNXNbhRHepgPu6vColV4xwMdE_AHBxwGzy-mCbRkZhxTHNE-WDKkfRHeir0b5dEpgRrb11lzflf0OeIe2K9sq9ELL8C8VkL51Zx1proQ0byPH74"
+                                alt="Struktur Monolitik"
+                            >
+
+                            <span class="approved">
+                                <span class="material-symbols-outlined">check_circle</span>
+                                Approved
+                            </span>
+
+                            <span class="art-category">Fotografi</span>
+
+                        </div>
+
+
+                        <div class="art-info">
+
+                            <div class="art-meta">
+                                <span>Antonius Schmidt</span>
+                                <span>2023</span>
+                            </div>
+
+                            <h2>Struktur Monolitik</h2>
+
+                            <p>
+                                Perspektif kontras tinggi yang menonjolkan
+                                lekukan struktural beton pada ruang arsitektural kontemporer.
+                            </p>
+
+                            <div class="art-footer">
+
+                                <span>Archival Pigment Print</span>
+
+                                <a href="detail_karya.php?id=2" class="open-preview-btn">
+                                    Lihat Preview
+                                    <span class="material-symbols-outlined">arrow_forward</span>
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- ARTWORK 3 -->
+                    <article
+                        class="art-card"
+                        data-id="3"
+                        data-artist="Sari Sekar Dewi"
+                        data-category="Ilustrasi"
+                        data-desc="Komposisi botani abstrak dan konstruksi geometris pastel yang mencerminkan proses transisi batin dan keseimbangan organik alam bawah sadar."
+                        data-dimension="80 x 80 cm"
+                        data-image="https://lh3.googleusercontent.com/aida-public/AB6AXuBIXf3WzU1zmNxWTJyUkVQ4oHtIIPGwpBk0iZrTJcPtqpvyFrcy7mh9JqRfk7VbwEQBBUTkiUHrEfOwFdJUttVTa82YTyrfuGOrl5Vpbq4h_VnjLXHY6xulQtdPEpBIoQ4mHQysctVz8glJNfTFrd-F1hfbp65_cM0OdU3kP7jTACuqiF7vKV_8iLDbDW7rJFZyLxmoOT8ojdkIlq8vIYMrBqpVSJ9kDsx-oWmHQ90"
+                        data-medium="Cat Air & Tinta pada Kertas Katun"
+                        data-title="Metamorfosis Jiwa"
+                        data-year="2024"
+                    >
+
+                        <div class="art-image">
+
+                            <img
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIXf3WzU1zmNxWTJyUkVQ4oHtIIPGwpBk0iZrTJcPtqpvyFrcy7mh9JqRfk7VbwEQBBUTkiUHrEfOwFdJUttVTa82YTyrfuGOrl5Vpbq4h_VnjLXHY6xulQtdPEpBIoQ4mHQysctVz8glJNfTFrd-F1hfbp65_cM0OdU3kP7jTACuqiF7vKV_8iLDbDW7rJFZyLxmoOT8ojdkIlq8vIYMrBqpVSJ9kDsx-oWmHQ90"
+                                alt="Metamorfosis Jiwa"
+                            >
+
+                            <span class="approved">
+                                <span class="material-symbols-outlined">check_circle</span>
+                                Approved
+                            </span>
+
+                            <span class="art-category">Ilustrasi</span>
+
+                        </div>
+
+
+                        <div class="art-info">
+
+                            <div class="art-meta">
+                                <span>Sari Sekar Dewi</span>
+                                <span>2024</span>
+                            </div>
+
+                            <h2>Metamorfosis Jiwa</h2>
+
+                            <p>
+                                Simfoni bentuk geometris harmonis dan vegetasi
+                                botanik yang ditorehkan dalam palet air transparan.
+                            </p>
+
+                            <div class="art-footer">
+
+                                <span>Cat Air & Tinta</span>
+
+                                <a href="detail_karya.php?id=3" class="open-preview-btn">
+                                    Lihat Preview
+                                    <span class="material-symbols-outlined">arrow_forward</span>
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+                <!-- EMPTY STATE -->
+                <div class="empty-state hidden" id="gallery-empty-state">
+
+                    <span class="material-symbols-outlined">filter_vintage</span>
+
+                    <h3>Karya tidak ditemukan</h3>
+
+                    <p>
+                        Tidak ada karya seni yang cocok dengan
+                        kata kunci pencarian atau kategori yang dipilih.
+                    </p>
+
+                    <button type="button" id="reset-filter-btn">
+                        Reset Pencarian
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= PREVIEW MODAL ================= -->
+        <div class="modal" id="art-preview-modal">
+
+            <div class="modal-content">
+
+                <!-- Close Button -->
+                <button
+                    type="button"
+                    class="modal-close"
+                    id="modal-close-btn"
+                    aria-label="Tutup Preview"
+                >
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+
+
+                <!-- Image -->
+                <div class="modal-image-wrapper">
+
+                    <img
+                        src=""
+                        alt=""
+                        id="modal-art-img"
+                    >
+
+                </div>
+
+
+                <!-- Information -->
+                <div class="modal-info">
+
+                    <div class="modal-heading">
+
+                        <span class="status-label">
+                            <span></span>
+                            Status: Approved
+                        </span>
+
+                        <span id="modal-art-category">
+                            Lukisan
+                        </span>
+
+                    </div>
+
+
+                    <div class="modal-title-wrapper">
+
+                        <h2 id="modal-art-title">
+                            Harmoni Senja
+                        </h2>
+
+                        <p id="modal-art-artist">
+                            Antonio Blanco Jr.
+                        </p>
+
+                    </div>
+
+
+                    <!-- Metadata -->
+                    <div class="metadata">
+
+                        <div>
+                            <span>Medium</span>
+                            <p id="modal-art-medium">
+                                Cat Minyak pada Kanvas
+                            </p>
+                        </div>
+
+                        <div>
+                            <span>Tahun</span>
+                            <p id="modal-art-year">
+                                2024
+                            </p>
+                        </div>
+
+                        <div class="dimension">
+                            <span>Dimensi</span>
+                            <p id="modal-art-dimension">
+                                120 x 90 cm
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Description -->
+                    <div class="description">
+
+                        <h4>Catatan Kurator</h4>
+
+                        <p id="modal-art-desc">
+                            Deskripsi karya seni.
+                        </p>
+
+                    </div>
+
+
+                    <!-- Notice -->
+                    <div class="notice">
+
+                        <span class="material-symbols-outlined">info</span>
+
+                        <p>
+                            Anda sedang melihat pratinjau publik.
+                            Masuk ke akun Anda untuk membaca kurasi
+                            komprehensif, dimensi fisik, dan arsip pameran.
+                        </p>
+
+                    </div>
+
+
+                    <!-- Modal Buttons -->
+                    <div class="modal-actions">
+
+                        <a href="login.html" id="modal-login-btn" class="detail-link">
+
+                            <span class="material-symbols-outlined">lock_open</span>
+
+                            Lihat Detail
+
+                        </a>
+
+                        <button type="button" id="modal-dismiss-btn">
+                            Tutup Pratinjau
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="site-footer">
+        <div class="site-footer-container">
+            <div class="site-footer-grid">
+                <div class="site-footer-brand">
+                    <h2>Lumora</h2>
+                    <p>
+                        Galeri Seni Publik Digital untuk Eksplorasi Karya
+                        Terkurasi. Menampilkan spektrum karya visual kontemporer
+                        dalam ruang pamer arsip terbuka tanpa batas.
+                    </p>
+                </div>
+
+                <div class="site-footer-section">
+                    <h3 class="site-footer-title">Eksplorasi</h3>
+                    <a href="beranda.html">Beranda</a>
+                    <a href="galeri.html">Galeri Karya</a>
+                    <a href="panduan_kurasi.html">Panduan Kurasi</a>
+                </div>
+
+                <div class="site-footer-section">
+                    <h3 class="site-footer-title">Institusi</h3>
+                    <p>
+                        Platform nirlaba untuk preservasi, dokumentasi,
+                        dan dialog publik estetika visual.
+                    </p>
+                </div>
+            </div>
+
+            <div class="site-footer-bottom">
+                <p>© 2026 Lumora Public Art Gallery. Seluruh hak cipta dilindungi.</p>
+                <div class="site-footer-meta">
+                    <span>Arsip Terbuka</span>
+                    <span aria-hidden="true">•</span>
+                    <span>Kurasi Non-Komersial</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="assets/js/galeri.js?v=20261207-3"></script>
+    <script src="assets/js/navbar_auth.js?v=20261207-3"></script>
+
+</body>
+</html>

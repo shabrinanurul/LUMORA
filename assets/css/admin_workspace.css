@@ -1,0 +1,824 @@
+/* =================================
+   LUMORA ADMIN WORKSPACE
+================================= */
+
+.admin-body {
+    margin: 0;
+    background: #f9f9f8;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    color: #1a1c1c;
+}
+
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.admin-sidebar {
+    width: 225px;
+    background: #fff;
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    border-right: 1px solid #eee;
+}
+
+.brand h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 500;
+    margin: 0;
+}
+
+.brand p {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: #777;
+    margin-top: 3px;
+}
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: #f5f5f5;
+    padding: 12px 9px;
+    border-radius: 8px;
+    margin: 25px 0 35px;
+}
+
+.profile-icon {
+    background: var(--primary, #211d1a);
+    color: white;
+    width: 34px;
+    height: 34px;
+    border-radius: 7px;
+    display: grid;
+    place-items: center;
+}
+
+.admin-profile strong {
+    display: block;
+    font-size: 10px;
+}
+
+.admin-profile small {
+    display: block;
+    font-size: 8px;
+    color: #777;
+    margin-top: 3px;
+}
+
+.role-badge {
+    font-size: 8px;
+    background: #e9e1df;
+    padding: 4px 6px;
+    margin-left: auto;
+}
+
+.sidebar-label {
+    font-size: 9px;
+    color: #888;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.sidebar-menu a {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 11px 10px;
+    text-decoration: none;
+    color: #444;
+    border: 1px dashed #c8d0df;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+.sidebar-menu a .material-symbols-outlined {
+    font-size: 17px;
+}
+
+.sidebar-menu a:hover,
+.sidebar-menu a.active {
+    background: var(--primary, #211d1a);
+    color: white;
+    border-color: var(--primary, #211d1a);
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 35px;
+}
+
+.archive-status {
+    background: #f5f5f5;
+    padding: 12px;
+    font-size: 10px;
+    margin-bottom: 10px;
+}
+
+.archive-status span {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: #45b88e;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+.archive-status small {
+    float: right;
+    color: #888;
+}
+
+.public-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 1px dashed #c8d0df;
+    padding: 12px 5px;
+    text-decoration: none;
+    font-size: 10px;
+    color: #b33a3a;
+}
+
+/* MAIN */
+
+.admin-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.topbar {
+    height: 64px;
+    padding: 0 32px;
+    background: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: #716963;
+}
+
+.topbar span {
+    color: #a8a29e;
+}
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #999;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    line-height: 1.5;
+}
+
+.topbar .breadcrumb span {
+    color: inherit;
+}
+
+.breadcrumb strong {
+    color: #222;
+    font-weight: 700;
+}
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.topbar-actions .material-symbols-outlined {
+    font-size: 20px;
+}
+
+.top-upload {
+    background: var(--primary, #211d1a);
+    color: white;
+    padding: 11px 16px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* FORM SECTION */
+
+.upload-section {
+    background: white;
+    margin: 28px 32px;
+    padding: 36px;
+    border-radius: 12px;
+    box-shadow: 0 10px 35px rgba(33, 29, 26, 0.06);
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+}
+
+.section-heading p,
+.collection-heading p {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: #777777;
+    margin: 0 0 7px;
+}
+
+.section-heading h1,
+.collection-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 500;
+    margin: 0;
+}
+
+.archive-standard {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: #625d5a;
+}
+
+.archive-standard .material-symbols-outlined {
+    font-size: 18px;
+}
+
+.artwork-form {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 24px;
+}
+
+.form-left,
+.form-right {
+    min-width: 0;
+}
+
+.field {
+    margin-bottom: 18px;
+}
+
+.field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .35px;
+    margin-bottom: 8px;
+}
+
+.field label b {
+    color: #b33a3a;
+}
+
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    background: #f8f8f7;
+    border: 1px solid #e5dfdb;
+    border-radius: 7px;
+    padding: 13px 14px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    border-color: #8a7563;
+    background: white;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+    color: #a8a29e;
+}
+
+.field textarea {
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.label-row small {
+    font-size: 11px;
+    color: #777777;
+}
+
+/* UPLOAD BOX */
+
+.upload-box {
+    background: #f8f8f7;
+    border: 1px dashed #d6d3d1;
+    border-radius: 10px;
+    min-height: 230px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    text-align: center;
+}
+
+.upload-icon {
+    font-size: 35px;
+    background: white;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+}
+
+.upload-box strong {
+    font-size: 14px;
+}
+
+.upload-box p {
+    font-size: 12px;
+    color: #777777;
+}
+
+.upload-box input {
+    display: none;
+}
+
+.file-button {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 5px;
+    background: white;
+    padding: 10px 14px;
+    border-radius: 20px;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    cursor: pointer;
+    margin: 5px 0 15px;
+}
+
+.file-button .material-symbols-outlined {
+    font-size: 17px;
+}
+
+.upload-box small {
+    display: block;
+    font-size: 10px;
+    color: #777777;
+    margin-top: 4px;
+}
+
+/* POLICY */
+
+.policy-box {
+    display: flex;
+    gap: 12px;
+    background: #f8f8f7;
+    padding: 18px;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+
+.policy-box > .material-symbols-outlined {
+    background: #e4dfdc;
+    padding: 7px;
+    border-radius: 50%;
+    height: fit-content;
+    font-size: 17px;
+}
+
+.policy-box strong {
+    font-size: 11px;
+}
+
+.policy-box p {
+    font-size: 12px;
+    line-height: 1.7;
+    color: #625d5a;
+    margin-bottom: 0;
+}
+
+/* BUTTONS */
+
+.form-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.form-actions button {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    border: none;
+    border-radius: 7px;
+    padding: 13px 18px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    min-height: 46px;
+}
+
+.form-actions button .material-symbols-outlined {
+    font-size: 18px;
+}
+
+.btn-draft {
+    background: #f1f1f0;
+    color: #222;
+}
+
+.btn-submit {
+    background: var(--primary, #211d1a);
+    color: white;
+}
+
+.btn-draft:hover {
+    background: #e5e5e5;
+}
+
+.btn-submit:hover {
+    background: #3a3735;
+}
+
+.notification-message {
+    padding: 14px;
+    background: #f1f5f1;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+/* COLLECTION */
+
+.collection-section {
+    margin: 32px;
+}
+
+.collection-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.collection-heading h2 {
+    font-size: 25px;
+}
+
+.collection-stats {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.collection-stats span {
+    font-size: 11px;
+    padding: 10px 12px;
+    background: white;
+    border-radius: 4px;
+}
+
+.collection-stats span:first-child {
+    background: var(--primary, #211d1a);
+    color: white;
+}
+
+.collection-table {
+    background: white;
+    border-radius: 10px;
+    overflow-x: auto;
+    box-shadow: 0 6px 20px rgba(33, 29, 26, 0.04);
+}
+
+.collection-table table {
+    width: 100%;
+    min-width: 600px;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.collection-table th,
+.collection-table td {
+    padding: 15px 16px;
+    text-align: left;
+    border-bottom: 1px solid #e8e1dd;
+}
+
+.collection-table th {
+    font-size: 11px;
+    color: #716963;
+}
+
+.status {
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    background: #eee;
+}
+
+.status-pending {
+    background: #fff1d9;
+    color: #a66a00;
+}
+
+.status-approved {
+    background: #e1f4e8;
+    color: #267541;
+}
+
+.status-rejected {
+    background: #fbe5e5;
+    color: #b33a3a;
+}
+
+.status-draft {
+    background: #eee;
+    color: #555;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .admin-sidebar {
+        width: 190px;
+    }
+
+    .upload-section {
+        margin: 18px;
+        padding: 25px;
+    }
+
+    .artwork-form {
+        grid-template-columns: 1fr;
+    }
+
+    .form-actions {
+        grid-column: 1;
+    }
+}
+
+@media (max-width: 600px) {
+    .admin-layout {
+        flex-direction: column;
+    }
+
+    .topbar {
+        padding: 0 15px;
+        gap: 12px;
+        font-size: 11px;
+    }
+
+    .topbar-actions {
+        gap: 10px;
+    }
+
+    .top-upload {
+        padding: 10px 12px;
+        font-size: 11px;
+    }
+
+    .upload-section {
+        margin: 16px;
+        padding: 22px;
+    }
+
+    .collection-section {
+        margin: 24px 16px;
+    }
+
+    .section-heading,
+    .collection-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .field-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions button {
+        justify-content: center;
+        width: 100%;
+    }
+}
+
+/* LOGO LUMORA */
+.brand-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
+.brand-link h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 500;
+    margin: 0;
+}
+
+.brand-link p {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: #777;
+    margin-top: 3px;
+}
+
+.brand-link:hover h2 {
+    opacity: 0.7;
+    transition: 0.3s;
+}
+
+
+/* =========================================
+   PERBESAR TAMPILAN TAMBAH KARYA LUMORA
+========================================= */
+
+/* Judul halaman */
+.section-heading h1 {
+    font-size: 39px;
+}
+
+/* Keterangan judul */
+.section-heading p {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    line-height: 1.5;
+}
+
+/* Label formulir */
+.field label {
+    font-size: 13px;
+}
+
+/* Input, dropdown, dan textarea */
+.field input,
+.field select,
+.field textarea {
+    font-size: 16px;
+    padding: 15px 16px;
+    min-height: 50px;
+}
+
+/* Placeholder */
+.field input::placeholder,
+.field textarea::placeholder {
+    font-size: 14px;
+}
+
+/* Area deskripsi */
+.field textarea {
+    min-height: 180px;
+    line-height: 1.8;
+}
+
+/* Keterangan jumlah kata */
+.label-row small {
+    font-size: 12px;
+}
+
+/* Standarisasi arsip */
+.archive-standard {
+    font-size: 14px;
+}
+
+/* Area unggah gambar */
+.upload-box {
+    min-height: 250px;
+    padding: 25px;
+}
+
+.upload-box strong {
+    font-size: 16px;
+}
+
+.upload-box p {
+    font-size: 14px;
+}
+
+.file-button {
+    font-size: 14px !important;
+    padding: 12px 17px;
+}
+
+.upload-box small {
+    font-size: 11px;
+}
+
+/* Kebijakan moderasi */
+.policy-box strong {
+    font-size: 13px;
+}
+
+.policy-box p {
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* Tombol formulir */
+.form-actions button {
+    font-size: 13px;
+    padding: 14px 20px;
+    min-height: 50px;
+}
+
+/* Navigasi sidebar */
+.sidebar-link {
+    font-size: 15px;
+}
+
+.navigation-title {
+    font-size: 12px;
+}
+
+.profile-info strong {
+    font-size: 14px;
+}
+
+.profile-info span {
+    font-size: 12px;
+}
+
+/* Topbar */
+.topbar {
+    font-size: 14px;
+}
+
+.top-upload {
+    font-size: 14px;
+}
+
+/* Judul koleksi */
+.collection-heading h2 {
+    font-size: 29px;
+}
+
+/* Tabel koleksi */
+.collection-table table {
+    font-size: 14px;
+}
+
+.collection-table th {
+    font-size: 12px;
+}
+
+.status {
+    font-size: 12px;
+}
+
+@media (max-width: 600px) {
+    .section-heading h1 {
+        font-size: 30px;
+        line-height: 1.2;
+    }
+
+    .archive-standard {
+        font-size: 12px;
+    }
+
+    .collection-heading h2 {
+        font-size: 24px;
+        line-height: 1.25;
+    }
+
+    .form-actions button {
+        width: 100%;
+    }
+}

@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registrasi | Lumora</title>
+
+    <script src="assets/js/localhost_redirect.js"></script>
+
+    <link rel="stylesheet" href="assets/css/global.css">
+    <link rel="stylesheet" href="assets/css/auth.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="auth-page">
+
+    <div class="bg-decoration one"></div>
+    <div class="bg-decoration two"></div>
+
+    <div class="editorial top-left">
+        <span></span>
+        Archive Access Node — Vol. 04
+    </div>
+
+    <div class="editorial bottom-left">
+        Spatial Curation / Digital Gallery
+    </div>
+
+    <div class="editorial bottom-right">
+        Encrypted Identity Gateway
+    </div>
+
+    <div class="auth-card register-card">
+
+        <!-- Brand -->
+        <div class="brand">
+
+            <div class="brand-logo">
+                <span>A.</span>
+            </div>
+
+            <div class="brand-small">
+                Contemporary Archives
+            </div>
+
+            <h1>Lumora</h1>
+
+            <p>
+                Sistem Publikasi & Pengelolaan Karya Seni
+            </p>
+
+        </div>
+
+        <!-- Register Heading -->
+        <div class="register-heading">
+
+            <h2>Buat Akun Baru</h2>
+
+            <p>
+                Bergabunglah dengan Lumora untuk menjelajahi
+                karya seni atau mempublikasikan karya kreatifmu.
+            </p>
+
+        </div>
+
+        <!-- Register Form -->
+        <form action="proses_register.php" method="POST">
+
+            <div class="form-group">
+
+                <div class="form-label">
+                    <label for="nama">Nama Lengkap</label>
+                </div>
+
+                <div class="input-wrapper">
+
+                    <input
+                        type="text"
+                        id="nama"
+                        name="nama"
+                        placeholder="Masukkan nama lengkap"
+                        required
+                    >
+
+                    <span class="material-symbols-outlined input-icon">
+                        person
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="form-group">
+
+                <div class="form-label">
+                    <label for="email">Email</label>
+                </div>
+
+                <div class="input-wrapper">
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="nama@domain.com"
+                        required
+                    >
+
+                    <span class="material-symbols-outlined input-icon">
+                        alternate_email
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="form-group">
+
+                <div class="form-label">
+                    <label for="role">Daftar Sebagai</label>
+                </div>
+
+                <div class="input-wrapper">
+
+                    <select id="role" name="role" required>
+                        <option value="public">Pengunjung</option>
+                        <option value="artist">Artist</option>
+                    </select>
+
+                    <span class="material-symbols-outlined input-icon">
+                        expand_more
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="form-group">
+
+                <div class="form-label">
+                    <label for="password">Kata Sandi</label>
+                </div>
+
+                <div class="input-wrapper">
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Minimal 8 karakter"
+                        minlength="8"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="password-toggle"
+                        onclick="togglePassword('password', this)">
+                        Lihat
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="form-group">
+
+                <div class="form-label">
+                    <label for="confirmPassword">Konfirmasi Kata Sandi</label>
+                </div>
+
+                <div class="input-wrapper">
+
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        name="confirmPassword"
+                        placeholder="Masukkan ulang kata sandi"
+                        minlength="8"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="password-toggle"
+                        onclick="togglePassword('confirmPassword', this)">
+                        Lihat
+                    </button>
+
+                </div>
+
+            </div>
+
+            <button type="submit" class="submit-btn">
+                <span>Daftar Sekarang</span>
+                <span class="material-symbols-outlined">arrow_forward</span>
+            </button>
+
+        </form>
+
+        <!-- Footer Links -->
+        <div class="auth-links">
+
+            <p>
+                Sudah memiliki akun?
+                <a href="login.html">Masuk di Sini</a>
+            </p>
+
+            <a href="beranda.html" class="gallery-link">
+                <span class="material-symbols-outlined">
+                    palette
+                </span>
+                Jelajahi Preview Gallery Tanpa Login
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="page-footer">
+        Lumora Art Gallery • Jakarta • Indonesia
+    </div>
+
+</div>
+
+<script>
+
+    function togglePassword(id, button) {
+
+        const password = document.getElementById(id);
+
+        if (password.type === "password") {
+            password.type = "text";
+            button.textContent = "Sembunyikan";
+        } else {
+            password.type = "password";
+            button.textContent = "Lihat";
+        }
+
+    }
+
+</script>
+
+</body>
+</html>

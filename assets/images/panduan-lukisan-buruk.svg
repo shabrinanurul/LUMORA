@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600">
+  <defs>
+    <linearGradient id="wall" x2="0" y2="1">
+      <stop stop-color="#e9e3dc"/>
+      <stop offset="1" stop-color="#c9beb2"/>
+    </linearGradient>
+    <filter id="soft">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+  </defs>
+  <rect width="900" height="600" fill="url(#wall)"/>
+  <path d="M0 487h900v113H0z" fill="#b9aa9a"/>
+  <g transform="rotate(-13 465 287)">
+    <rect x="246" y="79" width="430" height="405" rx="5" fill="#695a50"/>
+    <rect x="263" y="96" width="396" height="371" fill="#d9cfbf"/>
+    <g filter="url(#soft)">
+      <rect x="283" y="116" width="356" height="331" fill="#93a49c"/>
+      <circle cx="528" cy="212" r="47" fill="#e5d09c"/>
+      <path d="m283 353 95-123 88 93 66-61 107 109v76H283z" fill="#596b5f"/>
+      <path d="m283 376 105-62 91 62 80-37 80 46v62H283z" fill="#46574f"/>
+    </g>
+    <path d="m362 111 126 0-98 356-100 0z" fill="#fff9dc" opacity=".58"/>
+  </g>
+  <circle cx="770" cy="116" r="57" fill="#f5e6bf" opacity=".75"/>
+  <path d="M74 445 220 419l25 139-148 26z" fill="#8b7460" opacity=".8"/>
+  <path d="M0 487h900" stroke="#9e8d7b" stroke-width="5"/>
+</svg>
