@@ -182,10 +182,7 @@ if (isset($_POST["simpan_karya"])) {
                 $info_gambar = getimagesize($file["tmp_name"]);
                 $finfo = finfo_open(FILEINFO_MIME_TYPE);
                 $mime = $finfo ? finfo_file($finfo, $file["tmp_name"]) : false;
-
-                if ($finfo) {
-                    finfo_close($finfo);
-                }
+                unset($finfo);
 
                 $format_diizinkan = [
                     "image/jpeg" => "jpg",

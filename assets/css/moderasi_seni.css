@@ -305,6 +305,61 @@ button {
     color: var(--text);
 }
 
+.image-metadata-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.image-metadata-card {
+    display: flex;
+    min-width: 0;
+    min-height: 100px;
+    flex-direction: column;
+    gap: 5px;
+    padding: 14px;
+    background: #f4f4f3;
+    border-radius: 7px;
+}
+
+.image-metadata-label {
+    color: var(--secondary);
+    font-size: 10px;
+    letter-spacing: 0.8px;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.image-metadata-value {
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.image-metadata-note {
+    color: var(--secondary);
+    font-size: 11px;
+}
+
+.image-copyright-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: #a16207;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.image-copyright-status.verified {
+    color: #00846c;
+}
+
+.image-copyright-status .material-symbols-outlined {
+    font-size: 16px;
+}
+
 /* DESCRIPTION */
 
 .artwork-description {
@@ -802,6 +857,10 @@ button {
 @media (max-width: 520px) {
     .queue-grid {
         grid-template-columns: 1fr;
+    }
+
+    .image-metadata-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .panel {

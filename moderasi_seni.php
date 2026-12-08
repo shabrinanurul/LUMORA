@@ -87,6 +87,8 @@ $stmtKarya = mysqli_prepare(
         k.id_karya,
         k.judul,
         k.deskripsi,
+        k.tahun_pembuatan,
+        k.dimensi_fisik,
         k.catatan_kurator,
         k.gambar,
         k.status_moderasi,
@@ -193,6 +195,95 @@ function inisialNama($nama)
     return $nama !== "" ? strtoupper(substr($nama, 0, 1)) : "S";
 }
 
+$dimensiPiksel = "Tidak tersedia";
+$rasioAspek = "Tidak tersedia";
+$orientasiGambar = "";
+$ukuranBerkas = "Tidak tersedia";
+$formatBerkas = "Format tidak tersedia";
+
+if ($karyaAktif && !empty($karyaAktif["gambar"])) {
+    $gambarUrl = pathGambar($karyaAktif["gambar"]);
+
+    if (!preg_match("/^https?:\/\//i", $gambarUrl)) {
+        $gambarPath = realpath(
+            __DIR__ . DIRECTORY_SEPARATOR .
+            str_replace(["/", "\\"], DIRECTORY_SEPARATOR, $gambarUrl)
+        );
+        $direktoriProyek = realpath(__DIR__);
+
+        if (
+            $gambarPath !== false &&
+            $direktoriProyek !== false &&
+            strpos($gambarPath, $direktoriProyek . DIRECTORY_SEPARATOR) === 0 &&
+            is_file($gambarPath) &&
+            is_readable($gambarPath)
+        ) {
+            $infoGambar = getimagesize($gambarPath);
+
+            if ($infoGambar !== false) {
+                $lebarGambar = (int) $infoGambar[0];
+                $tinggiGambar = (int) $infoGambar[1];
+                $dimensiPiksel = $lebarGambar . " × " . $tinggiGambar;
+
+                $pembagi = $tinggiGambar;
+                $sisa = $lebarGambar;
+                while ($pembagi !== 0) {
+                    $nilaiSementara = $sisa % $pembagi;
+                    $sisa = $pembagi;
+                    $pembagi = $nilaiSementara;
+                }
+
+                if ($sisa > 0) {
+                    $rasioAspek = (int) ($lebarGambar / $sisa) . ":" .
+                        (int) ($tinggiGambar / $sisa);
+                }
+
+                if ($lebarGambar > $tinggiGambar) {
+                    $orientasiGambar = "Landscape";
+                } elseif ($lebarGambar < $tinggiGambar) {
+                    $orientasiGambar = "Portrait";
+                } else {
+                    $orientasiGambar = "Square";
+                }
+
+                $formatBerdasarkanMime = [
+                    "image/jpeg" => "JPG",
+                    "image/png" => "PNG",
+                    "image/tiff" => "TIFF",
+                    "image/x-tiff" => "TIFF"
+                ];
+                $mimeGambar = $infoGambar["mime"] ?? "";
+                $formatBerkas = $formatBerdasarkanMime[$mimeGambar] ??
+                    strtoupper(pathinfo($gambarPath, PATHINFO_EXTENSION));
+            }
+
+            $ukuranBytes = filesize($gambarPath);
+            if ($ukuranBytes !== false) {
+                if ($ukuranBytes >= 1024 * 1024) {
+                    $ukuranBerkas = number_format($ukuranBytes / (1024 * 1024), 1, ".", ",") . " MB";
+                } elseif ($ukuranBytes >= 1024) {
+                    $ukuranBerkas = number_format($ukuranBytes / 1024, 0, ".", ",") . " KB";
+                } else {
+                    $ukuranBerkas = $ukuranBytes . " B";
+                }
+            }
+        }
+    }
+}
+
+$statusHakCipta = "Menunggu Verifikasi";
+$ikonStatusHakCipta = "pending_actions";
+$hakCiptaTerverifikasi = false;
+
+if ($karyaAktif && $karyaAktif["status_moderasi"] === "approved") {
+    $statusHakCipta = "Terverifikasi";
+    $ikonStatusHakCipta = "verified";
+    $hakCiptaTerverifikasi = true;
+} elseif ($karyaAktif && $karyaAktif["status_moderasi"] === "rejected") {
+    $statusHakCipta = "Perlu Revisi";
+    $ikonStatusHakCipta = "rate_review";
+}
+
 // Token keamanan form
 if (empty($_SESSION["csrf_moderasi"])) {
     $_SESSION["csrf_moderasi"] = bin2hex(random_bytes(32));
@@ -220,7 +311,7 @@ mysqli_close($conn);
 
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <link rel="stylesheet" href="assets/css/moderasi_seni.css?v=20261208-2">
+    <link rel="stylesheet" href="assets/css/moderasi_seni.css?v=20261208-3">
     <link rel="stylesheet" href="assets/css/admin_sidebar.css">
 </head>
 
@@ -423,6 +514,40 @@ mysqli_close($conn);
                             </button>
                         </div>
 
+                        <div class="image-metadata-grid" role="group" aria-label="Informasi digital karya">
+                            <div class="image-metadata-card">
+                                <span class="image-metadata-label">Dimensi Piksel</span>
+                                <strong class="image-metadata-value"><?= e($dimensiPiksel) ?></strong>
+                                <?php if ($dimensiPiksel !== "Tidak tersedia"): ?>
+                                    <span class="image-metadata-note">px</span>
+                                <?php endif; ?>
+                            </div>
+
+                            <div class="image-metadata-card">
+                                <span class="image-metadata-label">Rasio Aspek</span>
+                                <strong class="image-metadata-value"><?= e($rasioAspek) ?></strong>
+                                <?php if ($orientasiGambar !== ""): ?>
+                                    <span class="image-metadata-note"><?= e($orientasiGambar) ?></span>
+                                <?php endif; ?>
+                            </div>
+
+                            <div class="image-metadata-card">
+                                <span class="image-metadata-label">Ukuran Berkas</span>
+                                <strong class="image-metadata-value"><?= e($ukuranBerkas) ?></strong>
+                                <?php if ($formatBerkas !== "Format tidak tersedia"): ?>
+                                    <span class="image-metadata-note">(<?= e($formatBerkas) ?>)</span>
+                                <?php endif; ?>
+                            </div>
+
+                            <div class="image-metadata-card">
+                                <span class="image-metadata-label">Hak Cipta Digital</span>
+                                <strong class="image-copyright-status <?= $hakCiptaTerverifikasi ? "verified" : "" ?>">
+                                    <span class="material-symbols-outlined"><?= e($ikonStatusHakCipta) ?></span>
+                                    <?= e($statusHakCipta) ?>
+                                </strong>
+                            </div>
+                        </div>
+
                         <div class="artwork-description">
                             <span class="section-label">Deskripsi Karya</span>
 
@@ -481,17 +606,13 @@ mysqli_close($conn);
                             </div>
 
                             <div class="metadata-row">
-                                <span>Tanggal Unggah</span>
-                                <strong><?= e(tanggalIndonesia($karyaAktif["tanggal_upload"])) ?></strong>
+                                <span>Dimensi Fisik</span>
+                                <strong><?= e($karyaAktif["dimensi_fisik"] ?: "-") ?></strong>
                             </div>
 
                             <div class="metadata-row">
-                                <span>Status Moderasi</span>
-                                <strong class="status-text">
-                                    <?= $karyaAktif["status_moderasi"] === "rejected"
-                                        ? "Perlu Revisi"
-                                        : e(ucfirst($karyaAktif["status_moderasi"])) ?>
-                                </strong>
+                                <span>Tahun Pembuatan</span>
+                                <strong><?= e($karyaAktif["tahun_pembuatan"] ?: "-") ?></strong>
                             </div>
 
                             <div class="metadata-row">
