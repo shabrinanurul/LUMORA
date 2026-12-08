@@ -56,24 +56,23 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const downloadBtn = document.getElementById("downloadPdfBtn");
 
-    if (downloadBtn) {
+    function printGuideAsPdf() {
+        faqButtons.forEach(function (button) {
+            const targetId = button.getAttribute("aria-controls");
+            const answer = document.getElementById(targetId);
 
-        downloadBtn.addEventListener("click", function () {
-
-            // Buka semua jawaban FAQ agar ikut tercetak
-            faqButtons.forEach(function (button) {
-
-                const targetId = button.getAttribute("aria-controls");
-                const answer = document.getElementById(targetId);
-
-                answer.hidden = false;
-
-            });
-
-            window.print();
-
+            answer.hidden = false;
         });
 
+        window.print();
+    }
+
+    if (downloadBtn) {
+        downloadBtn.addEventListener("click", printGuideAsPdf);
+    }
+
+    if (new URLSearchParams(window.location.search).get("unduh") === "pdf") {
+        printGuideAsPdf();
     }
 
 });

@@ -87,8 +87,11 @@ $stmtKarya = mysqli_prepare(
         k.id_karya,
         k.judul,
         k.deskripsi,
+        k.catatan_kurator,
         k.gambar,
         k.status_moderasi,
+        k.alasan_revisi,
+        k.catatan_revisi,
         k.tanggal_upload,
         u.nama AS nama_seniman,
         c.nama_kategori
@@ -217,7 +220,7 @@ mysqli_close($conn);
 
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <link rel="stylesheet" href="assets/css/moderasi_seni.css">
+    <link rel="stylesheet" href="assets/css/moderasi_seni.css?v=20261208-2">
     <link rel="stylesheet" href="assets/css/admin_sidebar.css">
 </head>
 
@@ -350,8 +353,8 @@ mysqli_close($conn);
 
             <a href="moderasi_seni.php?status=rejected"
                class="moderation-tab <?= $statusAktif === "rejected" ? "active" : "" ?>">
-                <span class="material-symbols-outlined">cancel</span>
-                Ditolak
+                <span class="material-symbols-outlined">rate_review</span>
+                Perlu Revisi
                 <span class="tab-count"><?= $totalRejected ?></span>
             </a>
 
@@ -485,7 +488,9 @@ mysqli_close($conn);
                             <div class="metadata-row">
                                 <span>Status Moderasi</span>
                                 <strong class="status-text">
-                                    <?= e(ucfirst($karyaAktif["status_moderasi"])) ?>
+                                    <?= $karyaAktif["status_moderasi"] === "rejected"
+                                        ? "Perlu Revisi"
+                                        : e(ucfirst($karyaAktif["status_moderasi"])) ?>
                                 </strong>
                             </div>
 
@@ -510,11 +515,11 @@ mysqli_close($conn);
                         <?php if ($statusAktif === "pending"): ?>
 
                             <p class="decision-description">
-                                Periksa karya dengan teliti sebelum memberikan
-                                keputusan moderasi.
+                                Persetujuan akan mempublikasikan karya ini ke galeri publik Lumora.
                             </p>
 
                             <form action="proses_moderasi.php" method="POST"
+                                  class="approval-form"
                                   onsubmit="return confirm('Apakah kamu yakin ingin menyetujui karya ini?');">
 
                                 <input type="hidden" name="csrf_token"
@@ -525,20 +530,34 @@ mysqli_close($conn);
 
                                 <input type="hidden" name="aksi" value="approved">
 
+                                <label for="catatanKurator">Catatan Kurator untuk Pratinjau Publik</label>
+                                <textarea id="catatanKurator" name="catatan_kurator"
+                                          rows="3" maxlength="500"
+                                          placeholder="Tuliskan catatan kuratorial singkat untuk pratinjau publik."
+                                          required><?= e($karyaAktif["catatan_kurator"] ?? "") ?></textarea>
+
                                 <button type="submit" class="approve-button">
                                     <span class="material-symbols-outlined">check_circle</span>
-                                    Setujui Karya
+                                    Setujui Karya (Publish ke Galeri Publik)
                                 </button>
 
                             </form>
 
                             <div class="decision-divider">
-                                <span>atau tolak karya</span>
+                                <span>atau minta koreksi</span>
                             </div>
 
-                            <form action="proses_moderasi.php" method="POST"
-                                  onsubmit="return confirm('Apakah kamu yakin ingin menolak karya ini?');">
+                            <button type="button" class="reject-button"
+                                    id="toggleRevisionForm"
+                                    aria-expanded="false"
+                                    aria-controls="revisionForm">
+                                <span class="material-symbols-outlined">close</span>
+                                Tolak / Perlu Revisi Karya
+                            </button>
 
+                            <form action="proses_moderasi.php" method="POST"
+                                  class="revision-form" id="revisionForm" hidden
+                                  onsubmit="return confirm('Kirim evaluasi revisi untuk karya ini?');">
                                 <input type="hidden" name="csrf_token"
                                        value="<?= e($csrfToken) ?>">
 
@@ -547,32 +566,64 @@ mysqli_close($conn);
 
                                 <input type="hidden" name="aksi" value="rejected">
 
-                                <button type="submit" class="reject-button">
-                                    <span class="material-symbols-outlined">close</span>
-                                    Tolak Karya
-                                </button>
+                                <label for="alasanRevisi">Alasan Kuratorial Standar</label>
+                                <select id="alasanRevisi" name="alasan_revisi" required>
+                                    <option value="">-- Pilih Alasan Pokok Evaluasi --</option>
+                                    <option value="Kualitas dokumentasi visual">Kualitas dokumentasi visual</option>
+                                    <option value="Kelengkapan informasi karya">Kelengkapan informasi karya</option>
+                                    <option value="Orisinalitas dan hak cipta">Orisinalitas dan hak cipta</option>
+                                    <option value="Kedalaman konsep dan catatan kuratorial">Kedalaman konsep dan catatan kuratorial</option>
+                                    <option value="Kesesuaian kategori dan data teknis">Kesesuaian kategori dan data teknis</option>
+                                    <option value="Lainnya">Lainnya</option>
+                                </select>
 
+                                <label for="catatanRevisi">Catatan Terperinci untuk Seniman</label>
+                                <textarea id="catatanRevisi" name="catatan_revisi"
+                                          rows="4" maxlength="2000"
+                                          placeholder="Tuliskan masukan spesifik agar seniman memahami perbaikan yang diperlukan."
+                                          required></textarea>
+
+                                <button type="submit" class="submit-revision-button">
+                                    Kirim Evaluasi Penolakan
+                                </button>
                             </form>
 
                             <p class="decision-note">
-                                Karya yang disetujui akan ditampilkan di galeri publik.
-                                Karya yang ditolak tidak akan ditampilkan.
+                                Karya yang perlu revisi tidak akan ditampilkan di galeri publik.
                             </p>
 
                         <?php else: ?>
 
                             <div class="processed-message">
                                 <span class="material-symbols-outlined">
-                                    <?= $statusAktif === "approved" ? "check_circle" : "cancel" ?>
+                                    <?= $statusAktif === "approved" ? "check_circle" : "rate_review" ?>
                                 </span>
 
                                 <strong>
-                                    Karya ini sudah <?= $statusAktif === "approved" ? "disetujui" : "ditolak" ?>.
+                                    <?= $statusAktif === "approved"
+                                        ? "Karya ini sudah disetujui."
+                                        : "Evaluasi revisi sudah dikirim kepada seniman." ?>
                                 </strong>
 
                                 <p>
-                                    Keputusan moderasi sudah tersimpan di database.
+                                    <?= $statusAktif === "approved"
+                                        ? "Karya ini telah dipublikasikan di galeri."
+                                        : "Seniman dapat memperbaiki karya berdasarkan catatan kuratorial." ?>
                                 </p>
+
+                                <?php if ($statusAktif === "approved" && !empty($karyaAktif["catatan_kurator"])): ?>
+                                    <div class="saved-curator-note">
+                                        <strong>Catatan Kurator untuk pratinjau</strong>
+                                        <p><?= nl2br(e($karyaAktif["catatan_kurator"])) ?></p>
+                                    </div>
+                                <?php endif; ?>
+
+                                <?php if ($statusAktif === "rejected" && !empty($karyaAktif["alasan_revisi"])): ?>
+                                    <div class="saved-revision-feedback">
+                                        <strong><?= e($karyaAktif["alasan_revisi"]) ?></strong>
+                                        <p><?= nl2br(e($karyaAktif["catatan_revisi"])) ?></p>
+                                    </div>
+                                <?php endif; ?>
                             </div>
 
                         <?php endif; ?>
@@ -594,7 +645,7 @@ mysqli_close($conn);
                                 ? "Antrean Karya Menunggu"
                                 : ($statusAktif === "approved"
                                     ? "Karya yang Disetujui"
-                                    : "Karya yang Ditolak") ?>
+                                    : "Karya yang Perlu Revisi") ?>
                         </h2>
 
                         <p>Pilih karya untuk melihat detailnya.</p>
@@ -673,7 +724,7 @@ mysqli_close($conn);
 
 </div>
 
-<script src="assets/js/moderasi_seni.js"></script>
+<script src="assets/js/moderasi_seni.js?v=20261208-2"></script>
 
 </body>
 </html>

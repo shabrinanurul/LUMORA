@@ -247,7 +247,7 @@ function statusLabel($status)
     $labels = [
         "pending" => "Menunggu Moderasi",
         "approved" => "Disetujui",
-        "rejected" => "Ditolak",
+        "rejected" => "Perlu Revisi",
         "draft" => "Draft"
     ];
 

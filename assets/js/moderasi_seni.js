@@ -5,6 +5,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const zoomBtn = document.getElementById("zoomBtn");
     const fullscreenBtn = document.getElementById("fullscreenBtn");
     const artworkPreview = document.getElementById("artworkPreview");
+    const revisionFormToggle = document.getElementById("toggleRevisionForm");
+    const revisionForm = document.getElementById("revisionForm");
 
     let isZoomed = false;
 
@@ -53,6 +55,18 @@ document.addEventListener("DOMContentLoaded", function () {
                 alert("Mode layar penuh tidak dapat dibuka pada browser ini.");
             }
 
+        });
+    }
+
+    if (revisionFormToggle && revisionForm) {
+        revisionFormToggle.addEventListener("click", function () {
+            const isExpanded = revisionFormToggle.getAttribute("aria-expanded") === "true";
+            revisionFormToggle.setAttribute("aria-expanded", String(!isExpanded));
+            revisionForm.hidden = isExpanded;
+
+            if (!isExpanded) {
+                revisionForm.querySelector("select").focus();
+            }
         });
     }
 

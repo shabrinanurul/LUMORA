@@ -20,8 +20,8 @@
 
     <!-- CSS -->
     <link rel="stylesheet" href="assets/css/global.css">
-    <link rel="stylesheet" href="assets/css/galeri.css?v=20261207">
-    <link rel="stylesheet" href="assets/css/site_public.css?v=1">
+    <link rel="stylesheet" href="assets/css/galeri.css?v=20261208-1">
+    <link rel="stylesheet" href="assets/css/site_public.css?v=20261208-1">
 
 </head>
 
@@ -31,9 +31,8 @@
     <header class="site-header">
         <div class="site-nav">
 
-            <a href="beranda.html" class="logo">
-                <span class="material-symbols-outlined">palette</span>
-                <span>Lumora</span>
+            <a href="beranda.html" class="logo" aria-label="Lumora - Beranda">
+                <img class="logo-image" src="assets/images/logo-lumora.png" alt="Lumora">
             </a>
 
             <nav class="nav-menu">
@@ -83,7 +82,7 @@
         </section>
 
 
-        <!-- ================= SEARCH & FILTER ================= -->
+        <!-- ================= SEARCH ================= -->
         <section class="filter-section">
 
             <div class="filter-container">
@@ -102,15 +101,6 @@
 
                     <button type="button" id="search-btn" class="search-btn">
                         Cari
-                    </button>
-
-                </div>
-
-
-                <div class="category-pills" id="category-pills">
-
-                    <button class="category-pill active" data-category="all">
-                        Semua
                     </button>
 
                 </div>
@@ -322,8 +312,7 @@
                     <h3>Karya tidak ditemukan</h3>
 
                     <p>
-                        Tidak ada karya seni yang cocok dengan
-                        kata kunci pencarian atau kategori yang dipilih.
+                        Tidak ada karya seni yang cocok dengan kata kunci pencarian.
                     </p>
 
                     <button type="button" id="reset-filter-btn">
@@ -516,7 +505,7 @@
 
 
     <!-- JAVASCRIPT -->
-    <script src="assets/js/galeri.js?v=20261207-3"></script>
+    <script src="assets/js/galeri.js?v=20261208-1"></script>
     <script src="assets/js/navbar_auth.js?v=20261207-3"></script>
 
 </body>

@@ -1,7 +1,6 @@
 document.addEventListener("DOMContentLoaded", function () {
     const searchInput = document.getElementById("gallery-search");
     const searchBtn = document.getElementById("search-btn");
-    const categoryContainer = document.getElementById("category-pills");
     const grid = document.getElementById("artworks-grid");
     const emptyState = document.getElementById("gallery-empty-state");
     const resultsCount = document.getElementById("results-count");
@@ -20,9 +19,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const modalDesc = document.getElementById("modal-art-desc");
     const modalLoginBtn = document.getElementById("modal-login-btn");
 
-    let categoryPills = [];
     let artCards = [];
-    let currentCategory = "all";
 
     function imageUrl(path) {
         const image = String(path || "").trim();
@@ -130,14 +127,16 @@ document.addEventListener("DOMContentLoaded", function () {
         let visibleCount = 0;
 
         artCards.forEach(function (card) {
-            const title = card.dataset.title.toLowerCase();
-            const artist = card.dataset.artist.toLowerCase();
-            const category = card.dataset.category;
-            const matchesSearch = title.includes(query) || artist.includes(query);
-            const matchesCategory =
-                currentCategory === "all" || category === currentCategory;
+            const searchableText = [
+                card.dataset.title,
+                card.dataset.artist,
+                card.dataset.category,
+                card.dataset.medium,
+                card.dataset.year
+            ].join(" ").toLowerCase();
+            const matchesSearch = searchableText.includes(query);
 
-            if (matchesSearch && matchesCategory) {
+            if (matchesSearch) {
                 card.classList.remove("hidden");
                 card.style.display = "";
                 visibleCount++;
@@ -150,7 +149,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (visibleCount === 0) {
             updateEmptyState(
                 "Karya tidak ditemukan",
-                "Tidak ada karya seni yang cocok dengan kata kunci pencarian atau kategori yang dipilih."
+                "Tidak ada karya seni yang cocok dengan kata kunci pencarian."
             );
             resultsCount.textContent = "Menampilkan 0 Karya Terverifikasi";
         } else {
@@ -198,36 +197,6 @@ document.addEventListener("DOMContentLoaded", function () {
         document.body.style.overflow = "";
     }
 
-    function renderCategoryFilters(artworks) {
-        categoryContainer.replaceChildren();
-        const categories = ["all"].concat(
-            Array.from(new Set(artworks.map(function (artwork) {
-                return String(artwork.nama_kategori || "Tanpa kategori");
-            })))
-        );
-
-        categories.forEach(function (category) {
-            const pill = document.createElement("button");
-            pill.type = "button";
-            pill.className = "category-pill" + (category === "all" ? " active" : "");
-            pill.dataset.category = category;
-            pill.textContent = category === "all" ? "Semua" : category;
-            pill.addEventListener("click", function () {
-                categoryPills.forEach(function (item) {
-                    item.classList.remove("active");
-                });
-                pill.classList.add("active");
-                currentCategory = category;
-                filterArtworks();
-            });
-            categoryContainer.appendChild(pill);
-        });
-
-        categoryPills = Array.from(
-            categoryContainer.querySelectorAll(".category-pill")
-        );
-    }
-
     searchInput.addEventListener("input", filterArtworks);
     searchBtn.addEventListener("click", filterArtworks);
     searchInput.addEventListener("keydown", function (event) {
@@ -238,10 +207,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     resetBtn.addEventListener("click", function () {
         searchInput.value = "";
-        currentCategory = "all";
-        categoryPills.forEach(function (pill) {
-            pill.classList.toggle("active", pill.dataset.category === "all");
-        });
         filterArtworks();
     });
 
@@ -297,7 +262,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 throw new Error("Respons karya publik tidak valid.");
             }
 
-            renderCategoryFilters(artworks);
             artworks.forEach(function (artwork) {
                 grid.appendChild(createArtworkCard(artwork));
             });

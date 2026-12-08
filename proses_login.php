@@ -109,7 +109,6 @@ mysqli_close($conn);
 if (
     !$user ||
     !password_verify($password, $user["password"]) ||
-    $role !== $user["role"] ||
     $user["status_akun"] !== "aktif"
 ) {
     redirectToLogin("credentials", $redirect, $idKarya, $role);
@@ -123,15 +122,7 @@ $_SESSION["email"] = $user["email"];
 $_SESSION["role"] = $user["role"];
 
 if ($user["role"] === "public") {
-    if (
-        $redirect === "detail_karya.php" &&
-        ctype_digit((string) $idKarya) &&
-        (int) $idKarya > 0
-    ) {
-        $destination = "detail_karya.php?id=" . urlencode($idKarya);
-    } else {
-        $destination = "beranda.html";
-    }
+    $destination = "beranda.html";
 } elseif ($user["role"] === "artist") {
     $destination = "dashboard_artist.php";
 } else {

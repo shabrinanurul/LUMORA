@@ -90,10 +90,15 @@ if (mysqli_stmt_execute($query)) {
     $_SESSION["role"] = $role;
     $_SESSION["nama"] = $nama;
 
-    echo "<script>
-        alert('Registrasi berhasil!');
-        window.location.href = 'beranda.html';
-    </script>";
+    $destination = $role === "artist"
+        ? "dashboard_artist.php"
+        : "beranda.html";
+
+    mysqli_stmt_close($query);
+    mysqli_close($conn);
+
+    header("Location: " . $destination, true, 303);
+    exit;
 
 } else {
 

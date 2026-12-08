@@ -127,7 +127,7 @@ if ($bioSeniman === "") {
 
     <!-- CSS -->
     <link rel="stylesheet" href="assets/css/global.css">
-    <link rel="stylesheet" href="assets/css/detail_karya.css?v=6">
+    <link rel="stylesheet" href="assets/css/detail_karya.css?v=7">
     <link rel="stylesheet" href="assets/css/responsive.css?v=2">
     <link rel="stylesheet" href="assets/css/site_navbar.css">
 
@@ -138,9 +138,8 @@ if ($bioSeniman === "") {
     <!-- NAVBAR -->
     <header class="site-header">
         <div class="site-nav">
-            <a href="beranda.html" class="logo">
-                <span class="material-symbols-outlined">palette</span>
-                <span>Lumora</span>
+            <a href="beranda.html" class="logo" aria-label="Lumora - Beranda">
+                <img class="logo-image" src="assets/images/logo-lumora.png" alt="Lumora">
             </a>
 
             <nav class="nav-menu" aria-label="Navigasi utama">
@@ -270,7 +269,7 @@ if ($bioSeniman === "") {
                 <section class="curatorial-panel">
                     <h2>
                         <span class="material-symbols-outlined">auto_stories</span>
-                        Tinjauan Kurator
+                        Deskripsi Karya
                     </h2>
                     <p class="curatorial-copy">
                         <?= nl2br(htmlspecialchars(

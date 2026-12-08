@@ -46,6 +46,14 @@
     font-size: 28px;
 }
 
+.site-header .logo-image {
+    display: block;
+    width: auto;
+    height: 48px;
+    max-width: 180px;
+    object-fit: contain;
+}
+
 .site-header .nav-menu {
     display: flex;
     align-items: center;
@@ -241,6 +249,11 @@
 @media (max-width: 420px) {
     .site-header .logo {
         font-size: 20px;
+    }
+
+    .site-header .logo-image {
+        height: 40px;
+        max-width: 145px;
     }
 
     .site-header .nav-menu {

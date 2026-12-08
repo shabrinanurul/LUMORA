@@ -20,7 +20,7 @@
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="assets/css/panduan_kurasi.css?v=2">
-    <link rel="stylesheet" href="assets/css/site_public.css?v=1">
+    <link rel="stylesheet" href="assets/css/site_public.css?v=20261208-1">
 </head>
 
 <body>
@@ -30,9 +30,8 @@
 <header class="site-header">
     <div class="site-nav">
 
-        <a href="beranda.html" class="logo">
-            <span class="material-symbols-outlined">palette</span>
-            <span>Lumora</span>
+        <a href="beranda.html" class="logo" aria-label="Lumora - Beranda">
+            <img class="logo-image" src="assets/images/logo-lumora.png" alt="Lumora">
         </a>
 
         <nav class="nav-menu">
@@ -164,12 +163,12 @@
                 <p>
                     Foto lukisan harus terlihat jelas, tidak buram,
                     tidak miring, dan menampilkan keseluruhan karya.
-                    Resolusi minimal 2500 piksel pada sisi terpanjang.
+                    Resolusi minimal 3000 × 2000 piksel tanpa kompresi berlebih.
                 </p>
 
                 <div class="card-note">
                     <strong>Standar Arsip:</strong>
-                    Format JPG, JPEG, atau PNG dengan kualitas baik.
+                    Format JPG, TIFF, atau PNG dengan kualitas baik.
                 </div>
             </article>
 
@@ -184,15 +183,15 @@
                 <h3>Kedalaman Konseptual</h3>
 
                 <p>
-                    Setiap karya harus memiliki Catatan Kurator singkat
-                    untuk pratinjau publik dan Tinjauan Kurator yang
-                    menjelaskan gagasan, inspirasi, makna, serta proses
-                    penciptaannya.
+                    Seniman mengisi Deskripsi Karya yang menjelaskan
+                    gagasan, inspirasi, makna, serta proses penciptaannya.
+                    Catatan Kurator untuk pratinjau publik akan ditulis
+                    oleh admin saat karya disetujui.
                 </p>
 
                 <div class="card-note">
                     <strong>Persyaratan:</strong>
-                    Tinjauan Kurator tampil di halaman detail setelah pengguna login.
+                    Deskripsi karya diisi seniman; catatan kuratorial diberikan oleh admin.
                 </div>
             </article>
 
@@ -263,6 +262,7 @@
 
                 <ul class="check-list">
                     <li>Foto menampilkan keseluruhan bidang lukisan.</li>
+                    <li>Sertakan 1 foto full frame, 2 foto detail tekstur, dan 1 foto skala interior.</li>
                     <li>Pencahayaan merata dan tidak menimbulkan pantulan.</li>
                     <li>Warna dan tekstur lukisan terlihat jelas.</li>
                     <li>Foto tidak miring dan tidak buram.</li>
@@ -397,7 +397,7 @@
                 <div class="process-note">
                     <strong>Hasil Moderasi:</strong>
                     Approved: ditampilkan di galeri.
-                    Rejected: tidak ditampilkan.
+                    Perlu Revisi: tidak ditampilkan sampai perbaikan disetujui.
                 </div>
 
             </article>
@@ -558,7 +558,7 @@
                     aria-expanded="false" aria-controls="faq-ans-2">
 
                     <span>
-                        Apa yang harus dilakukan jika karya ditolak?
+                        Apa yang harus dilakukan jika karya perlu revisi?
                     </span>
 
                     <span class="material-symbols-outlined faq-icon">
@@ -569,11 +569,10 @@
 
                 <div class="faq-answer" id="faq-ans-2" hidden>
                     <p>
-                        Jika karya berstatus rejected, seniman dapat
-                        memeriksa kembali informasi dan ketentuan
-                        pengunggahan yang belum terpenuhi. Perbaikan
-                        dapat dilakukan sebelum mengajukan karya kembali
-                        sesuai fitur yang tersedia pada akun seniman.
+                        Buka karya berstatus Perlu Revisi di dashboard seniman
+                        dan baca alasan serta catatan terperinci dari kurator.
+                        Perbarui karya sesuai masukan tersebut, lalu ajukan
+                        kembali untuk moderasi.
                     </p>
                 </div>
 
@@ -613,7 +612,7 @@
                     aria-expanded="false" aria-controls="faq-ans-4">
 
                     <span>
-                        Apa arti status pending, approved, dan rejected?
+                        Apa arti status pending, approved, dan perlu revisi?
                     </span>
 
                     <span class="material-symbols-outlined faq-icon">
@@ -626,8 +625,9 @@
                     <p>
                         Pending berarti karya menunggu pemeriksaan admin.
                         Approved berarti karya telah disetujui dan dapat
-                        ditampilkan di galeri publik. Rejected berarti
-                        karya belum disetujui untuk ditampilkan.
+                        ditampilkan di galeri publik. Perlu Revisi berarti
+                        seniman harus memperbaiki karya mengikuti catatan
+                        kurator sebelum karya diajukan kembali.
                     </p>
                 </div>
 

@@ -501,9 +501,25 @@ body {
     margin: 0 0 5px;
 }
 
-.artwork-info > span:last-child {
+.artwork-metadata {
     font-size: 9px;
     color: #888;
+}
+
+.revision-feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-left: 3px solid #b33a3a;
+    border-radius: 0 6px 6px 0;
+    background: #fff5f5;
+    color: #733232;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.revision-feedback p {
+    margin: 4px 0 0;
+    white-space: pre-line;
 }
 
 .artwork-actions {
@@ -519,6 +535,35 @@ body {
     padding: 9px 12px;
     border-radius: 6px;
     font-size: 9px;
+}
+
+.delete-artwork-form {
+    margin: 0;
+}
+
+.artwork-actions .delete-artwork-action {
+    border: 0;
+    background: #fce9e9;
+    color: #b33a3a;
+    width: 34px;
+    height: 34px;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.delete-artwork-action .material-symbols-outlined {
+    font-size: 18px;
+}
+
+.artwork-action-message {
+    background: #f1f1f0;
+    border-radius: 8px;
+    padding: 12px 15px;
+    margin-bottom: 14px;
+    font-size: 11px;
 }
 
 /* EMPTY STATE */
@@ -647,16 +692,30 @@ body {
     font-size: 17px;
 }
 
-.guideline-button {
-    display: block;
-    text-align: center;
-    background: #eee;
+.guideline-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+    padding-top: 8px;
+    color: #777;
+    font-size: 9px;
+}
+
+.guideline-download {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
     color: #222;
-    padding: 12px;
-    border-radius: 7px;
     text-decoration: none;
     font-size: 10px;
-    font-weight: 600;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.guideline-download .material-symbols-outlined {
+    color: #247442;
+    font-size: 17px;
 }
 
 /* STUDIO CARD */

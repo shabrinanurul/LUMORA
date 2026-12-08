@@ -15,6 +15,10 @@ if (!isset($_SESSION['id_user'])) {
 
 $id_user = (int) $_SESSION['id_user'];
 
+if (empty($_SESSION["csrf_artist"])) {
+    $_SESSION["csrf_artist"] = bin2hex(random_bytes(32));
+}
+
 // =====================================
 // AMBIL DATA ARTIST
 // =====================================
@@ -36,6 +40,50 @@ $artist = mysqli_fetch_assoc($resultUser);
 if (!$artist || $artist['role'] !== 'artist' || $artist['status_akun'] !== 'aktif') {
     header("Location: login.html");
     exit;
+}
+
+$pesanAksi = "";
+
+if (
+    $_SERVER["REQUEST_METHOD"] === "POST" &&
+    ($_POST["aksi"] ?? "") === "hapus_karya"
+) {
+    $idKaryaHapus = filter_input(INPUT_POST, "id_karya", FILTER_VALIDATE_INT);
+    $token = $_POST["csrf_token"] ?? "";
+
+    if (
+        !$idKaryaHapus ||
+        empty($_SESSION["csrf_artist"]) ||
+        !hash_equals($_SESSION["csrf_artist"], $token)
+    ) {
+        $pesanAksi = "Permintaan hapus tidak valid. Silakan coba lagi.";
+    } else {
+        $stmtHapus = mysqli_prepare(
+            $conn,
+            "UPDATE karya_seni
+             SET deleted_at = NOW()
+             WHERE id_karya = ?
+             AND id_user = ?
+             AND deleted_at IS NULL"
+        );
+
+        mysqli_stmt_bind_param($stmtHapus, "ii", $idKaryaHapus, $id_user);
+
+        if (mysqli_stmt_execute($stmtHapus) && mysqli_stmt_affected_rows($stmtHapus) > 0) {
+            mysqli_stmt_close($stmtHapus);
+            header("Location: dashboard_artist.php?pesan=karya_dihapus");
+            exit;
+        }
+
+        mysqli_stmt_close($stmtHapus);
+        $pesanAksi = "Karya gagal dihapus atau tidak ditemukan.";
+    }
+}
+
+if (($_GET["pesan"] ?? "") === "karya_dihapus") {
+    $pesanAksi = "Karya berhasil dihapus.";
+} elseif (($_GET["pesan"] ?? "") === "karya_diperbarui") {
+    $pesanAksi = "Perubahan karya berhasil disimpan.";
 }
 
 $namaArtist = htmlspecialchars($artist['nama']);
@@ -93,6 +141,8 @@ $queryKarya = mysqli_prepare(
         ks.gambar,
         ks.tahun_pembuatan,
         ks.status_moderasi,
+        ks.alasan_revisi,
+        ks.catatan_revisi,
         ks.tanggal_upload,
         k.nama_kategori
      FROM karya_seni ks
@@ -127,7 +177,7 @@ $resultKarya = mysqli_stmt_get_result($queryKarya);
 
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <link rel="stylesheet" href="assets/css/dashboard_artist.css">
+    <link rel="stylesheet" href="assets/css/dashboard_artist.css?v=20261208-2">
     <link rel="stylesheet" href="assets/css/admin_sidebar.css">
 </head>
 
@@ -289,7 +339,7 @@ require __DIR__ . "/partials/artist_sidebar.php";
             <div class="stat-card">
                 <div class="stat-top">
                     <div>
-                        <p>REJECTED</p>
+                    <p>REVISI</p>
                         <h2><?= $totalRejected ?></h2>
                     </div>
 
@@ -326,11 +376,6 @@ require __DIR__ . "/partials/artist_sidebar.php";
                             >
                         </div>
 
-                        <a href="tambah_karya.php" class="add-artwork-button">
-                            <span class="material-symbols-outlined">add</span>
-                            Tambah Karya
-                        </a>
-
                     </div>
 
                     <div class="filter-tabs">
@@ -338,7 +383,7 @@ require __DIR__ . "/partials/artist_sidebar.php";
                         <button class="filter-tab active" data-filter="all">Semua</button>
                         <button class="filter-tab" data-filter="pending">Pending</button>
                         <button class="filter-tab" data-filter="approved">Approved</button>
-                        <button class="filter-tab" data-filter="rejected">Rejected</button>
+                        <button class="filter-tab" data-filter="rejected">Revisi</button>
                         <button class="filter-tab" data-filter="draft">Draft</button>
 
                     </div>
@@ -358,6 +403,11 @@ require __DIR__ . "/partials/artist_sidebar.php";
 
                 </div>
 
+                <?php if ($pesanAksi !== ""): ?>
+                    <div class="artwork-action-message" role="status">
+                        <?= htmlspecialchars($pesanAksi, ENT_QUOTES, "UTF-8") ?>
+                    </div>
+                <?php endif; ?>
 
                 <!-- DAFTAR KARYA DARI DATABASE -->
 
@@ -373,7 +423,9 @@ require __DIR__ . "/partials/artist_sidebar.php";
                             $status = $karya['status_moderasi'];
 
                             $statusClass = htmlspecialchars($status);
-                            $statusLabel = strtoupper(htmlspecialchars($status));
+                            $statusLabel = strtoupper(htmlspecialchars(
+                                $status === "rejected" ? "Perlu Revisi" : $status
+                            ));
 
                             $gambar = $karya['gambar'] ?? '';
                             $gambar = htmlspecialchars($gambar);
@@ -403,9 +455,20 @@ require __DIR__ . "/partials/artist_sidebar.php";
 
                                     <h3><?= $judulKarya ?></h3>
 
-                                    <span>
+                                    <span class="artwork-metadata">
                                         <?= $kategoriKarya ?> • <?= $tahunKarya ?>
                                     </span>
+
+                                    <?php if ($status === "rejected" && (!empty($karya["alasan_revisi"]) || !empty($karya["catatan_revisi"]))): ?>
+                                        <div class="revision-feedback">
+                                            <?php if (!empty($karya["alasan_revisi"])): ?>
+                                                <strong>Alasan Revisi: <?= htmlspecialchars($karya["alasan_revisi"], ENT_QUOTES, "UTF-8") ?></strong>
+                                            <?php endif; ?>
+                                            <?php if (!empty($karya["catatan_revisi"])): ?>
+                                                <p><?= nl2br(htmlspecialchars($karya["catatan_revisi"], ENT_QUOTES, "UTF-8")) ?></p>
+                                            <?php endif; ?>
+                                        </div>
+                                    <?php endif; ?>
 
                                 </div>
 
@@ -415,9 +478,24 @@ require __DIR__ . "/partials/artist_sidebar.php";
 
                                 <?php if ($status === 'approved'): ?>
                                     <a href="detail_karya.php?id=<?= $idKarya ?>">Lihat</a>
-                                <?php else: ?>
-                                    <a href="tambah_karya.php">Kelola</a>
                                 <?php endif; ?>
+
+                                <a class="edit-artwork-action" href="tambah_karya.php?edit=<?= $idKarya ?>">
+                                    Edit
+                                </a>
+
+                                <form method="POST" action="dashboard_artist.php" class="delete-artwork-form"
+                                      onsubmit="return confirm('Yakin ingin menghapus karya ini?');">
+                                    <input type="hidden" name="csrf_token"
+                                           value="<?= htmlspecialchars($_SESSION["csrf_artist"], ENT_QUOTES, "UTF-8") ?>">
+                                    <input type="hidden" name="id_karya" value="<?= $idKarya ?>">
+                                    <input type="hidden" name="aksi" value="hapus_karya">
+                                    <button type="submit" class="delete-artwork-action"
+                                            aria-label="Hapus karya: <?= $judulKarya ?>"
+                                            title="Hapus karya">
+                                        <span class="material-symbols-outlined" aria-hidden="true">delete</span>
+                                    </button>
+                                </form>
 
                             </div>
 
@@ -496,10 +574,10 @@ require __DIR__ . "/partials/artist_sidebar.php";
                     <div class="notification-item">
                         <strong class="rejected-text">
                             <span></span>
-                            Perlu Perbaikan
+                            Perlu Revisi
                         </strong>
                         <p>
-                            <?= $totalRejected ?> karya berstatus ditolak dan perlu diperiksa kembali.
+                            <?= $totalRejected ?> karya memerlukan revisi. Buka karya untuk membaca catatan kurator.
                         </p>
                     </div>
 
@@ -511,35 +589,38 @@ require __DIR__ . "/partials/artist_sidebar.php";
 
                     <div class="information-heading">
                         <span class="material-symbols-outlined">menu_book</span>
-                        <h3>Panduan LUMORA</h3>
+                        <h3>Panduan Kuratorial Lumora</h3>
                     </div>
 
                     <p class="information-description">
-                        Sebelum mengunggah karya, pastikan informasi dan dokumentasi sudah sesuai.
+                        Sebelum mengunggah karya fisik baru, pastikan karya memenuhi standar dokumentasi galeri:
                     </p>
 
                     <ul class="guideline-list">
 
                         <li>
                             <span class="material-symbols-outlined">check_circle</span>
-                            Gunakan gambar karya yang jelas dan berkualitas baik.
+                            Foto resolusi minimal 3000 × 2000 px tanpa kompresi berlebih.
                         </li>
 
                         <li>
                             <span class="material-symbols-outlined">check_circle</span>
-                            Isi Catatan Kurator untuk pratinjau dan Tinjauan Kurator untuk detail setelah login.
+                            Sertakan 1 foto full frame karya, 2 foto detail tekstur, dan 1 foto skala interior.
                         </li>
 
                         <li>
                             <span class="material-symbols-outlined">check_circle</span>
-                            Pastikan karya yang diunggah merupakan karya yang memiliki izin dan hak cipta.
+                            Siapkan Surat Pernyataan Keaslian (Certificate of Authenticity).
                         </li>
 
                     </ul>
 
-                    <a href="tambah_karya.php" class="guideline-button">
-                        Mulai Unggah Karya
-                    </a>
+                    <div class="guideline-footer">
+                        <span>Format diterima: JPG, TIFF, PNG</span>
+                        <a href="panduan_kurasi.html?unduh=pdf" class="guideline-download">
+                            Unduh PDF Panduan
+                        </a>
+                    </div>
 
                 </div>
 

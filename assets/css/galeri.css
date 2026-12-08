@@ -211,7 +211,6 @@ a {
     margin: auto;
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: 25px;
 }
 
@@ -219,8 +218,8 @@ a {
     display: flex;
     align-items: center;
     gap: 10px;
-    width: 48%;
-    max-width: 580px;
+    width: 100%;
+    max-width: none;
 }
 
 .search-box {
@@ -267,35 +266,6 @@ a {
 .search-btn:hover {
     background: var(--secondary);
 }
-
-.category-pills {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-}
-
-.category-pill {
-    border: none;
-    padding: 10px 16px;
-    border-radius: 30px;
-    background: #eeeeed;
-    color: var(--secondary);
-    font-size: 11px;
-    font-weight: 600;
-    white-space: nowrap;
-    transition: 0.2s;
-}
-
-.category-pill:hover {
-    background: #e2e2e2;
-}
-
-.category-pill.active {
-    background: var(--primary);
-    color: #fff;
-}
-
 
 /* ==============================
    GALLERY
@@ -835,16 +805,6 @@ a {
 
 @media (max-width: 1000px) {
 
-    .filter-container {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .search-wrapper {
-        width: 100%;
-        max-width: none;
-    }
-
     .artworks-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 25px;
@@ -931,12 +891,6 @@ a {
 
     .search-btn {
         padding: 0 15px;
-    }
-
-    .category-pills {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        padding-bottom: 8px;
     }
 
     .artworks-grid {

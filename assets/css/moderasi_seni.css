@@ -396,7 +396,7 @@ button {
     gap: 16px;
     padding: 15px 0;
     border-bottom: 1px solid #eeeeed;
-    font-size: 11px;
+    font-size: 13px;
 }
 
 .metadata-row:last-child {
@@ -468,6 +468,31 @@ button {
     background: #3a3633;
 }
 
+.approval-form {
+    display: grid;
+    gap: 10px;
+}
+
+.approval-form label {
+    color: var(--text);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+
+.approval-form textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #c9c4c0;
+    border-radius: 5px;
+    background: white;
+    color: var(--text);
+    font: inherit;
+    font-size: 11px;
+    line-height: 1.6;
+    resize: vertical;
+}
+
 .reject-button {
     border: 1px solid #dca5a5;
     color: var(--danger);
@@ -476,6 +501,59 @@ button {
 
 .reject-button:hover {
     background: #ffdad6;
+}
+
+.revision-form {
+    display: grid;
+    gap: 10px;
+    margin-top: 14px;
+    padding: 16px;
+    background: var(--surface-low);
+    border-radius: 8px;
+}
+
+.revision-form[hidden] {
+    display: none;
+}
+
+.revision-form label {
+    margin-top: 3px;
+    color: var(--text);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+
+.revision-form select,
+.revision-form textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #c9c4c0;
+    border-radius: 5px;
+    background: white;
+    color: var(--text);
+    font: inherit;
+    font-size: 11px;
+}
+
+.revision-form textarea {
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.submit-revision-button {
+    justify-self: end;
+    padding: 11px 15px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--danger);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.submit-revision-button:hover {
+    background: #8f1414;
 }
 
 .decision-divider {
@@ -516,6 +594,40 @@ button {
     color: var(--secondary);
     font-size: 11px;
     line-height: 1.7;
+}
+
+.saved-revision-feedback {
+    margin-top: 16px;
+    padding: 14px;
+    border-radius: 7px;
+    background: var(--surface-low);
+    text-align: left;
+}
+
+.saved-revision-feedback strong {
+    font-size: 11px;
+}
+
+.saved-revision-feedback p {
+    margin: 8px 0 0;
+    white-space: pre-line;
+}
+
+.saved-curator-note {
+    margin-top: 16px;
+    padding: 14px;
+    border-radius: 7px;
+    background: var(--surface-low);
+    text-align: left;
+}
+
+.saved-curator-note strong {
+    font-size: 11px;
+}
+
+.saved-curator-note p {
+    margin: 8px 0 0;
+    white-space: pre-line;
 }
 
 /* QUEUE */
