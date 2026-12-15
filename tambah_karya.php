@@ -43,7 +43,8 @@ if (empty($_SESSION["csrf_artist"])) {
     $_SESSION["csrf_artist"] = bin2hex(random_bytes(32));
 }
 
-$pesan = "";
+$pesan = $_SESSION["pesan_karya"] ?? "";
+unset($_SESSION["pesan_karya"]);
 
 if (isset($_GET["edit"])) {
     $editKaryaId = filter_var($_GET["edit"], FILTER_VALIDATE_INT);
@@ -280,6 +281,11 @@ if (isset($_POST["simpan_karya"])) {
                 $pesan = $status === "draft"
                     ? "Karya berhasil disimpan sebagai draf."
                     : "Karya berhasil diajukan dan masuk ke antrean moderasi admin.";
+
+                $_SESSION["csrf_artist"] = bin2hex(random_bytes(32));
+                $_SESSION["pesan_karya"] = $pesan;
+                header("Location: tambah_karya.php");
+                exit;
             } else {
                 mysqli_stmt_close($stmt);
 
@@ -688,11 +694,22 @@ $nilaiForm = $_SERVER["REQUEST_METHOD"] === "POST"
 <script>
 const inputGambar = document.getElementById("gambar");
 const namaFile = document.getElementById("file-name");
+const formKarya = document.querySelector(".artwork-form");
+let sedangMengirim = false;
 
 inputGambar.addEventListener("change", function () {
     if (this.files.length > 0) {
         namaFile.textContent = this.files[0].name;
     }
+});
+
+formKarya.addEventListener("submit", function (event) {
+    if (sedangMengirim) {
+        event.preventDefault();
+        return;
+    }
+
+    sedangMengirim = true;
 });
 </script>
 
