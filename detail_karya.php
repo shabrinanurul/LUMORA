@@ -138,12 +138,12 @@ if ($bioSeniman === "") {
     <!-- NAVBAR -->
     <header class="site-header">
         <div class="site-nav">
-            <a href="beranda.html" class="logo" aria-label="Lumora - Beranda">
+            <a href="index.html" class="logo" aria-label="Lumora - Beranda">
                 <img class="logo-image" src="assets/images/logo-lumora.png" alt="Lumora">
             </a>
 
             <nav class="nav-menu" aria-label="Navigasi utama">
-                <a href="beranda.html">Beranda</a>
+                <a href="index.html">Beranda</a>
                 <a href="galeri.html" class="active" aria-current="page">Galeri</a>
                 <a href="panduan_kurasi.html">Panduan Kurasi</a>
             </nav>
@@ -349,7 +349,7 @@ if ($bioSeniman === "") {
 
             <div class="footer-column">
                 <h4>Eksplorasi</h4>
-                <a href="beranda.html">Beranda</a>
+                <a href="index.html">Beranda</a>
                 <a href="galeri.html">Galeri Karya</a>
                 <a href="panduan_kurasi.html">Panduan Kurasi</a>
             </div>

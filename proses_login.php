@@ -122,7 +122,7 @@ $_SESSION["email"] = $user["email"];
 $_SESSION["role"] = $user["role"];
 
 if ($user["role"] === "public") {
-    $destination = "beranda.html";
+    $destination = "index.html";
 } elseif ($user["role"] === "artist") {
     $destination = "dashboard_artist.php";
 } else {

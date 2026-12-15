@@ -7,7 +7,7 @@ $_SESSION = [];
 
 session_destroy();
 
-header("Location: beranda.html");
+header("Location: index.html");
 exit;
 
 ?>

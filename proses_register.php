@@ -92,7 +92,7 @@ if (mysqli_stmt_execute($query)) {
 
     $destination = $role === "artist"
         ? "dashboard_artist.php"
-        : "beranda.html";
+        : "index.html";
 
     mysqli_stmt_close($query);
     mysqli_close($conn);

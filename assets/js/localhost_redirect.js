@@ -11,7 +11,7 @@
     }
 
     var fileName = decodeURIComponent(
-        currentLocation.pathname.split("/").pop() || "beranda.html"
+        currentLocation.pathname.split("/").pop() || "index.html"
     );
     var target = new URL(encodeURIComponent(fileName), projectUrl);
     target.search = currentLocation.search;

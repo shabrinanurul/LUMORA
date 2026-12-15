@@ -9,12 +9,12 @@ require_once __DIR__ . "/koneksi.php";
 // =====================================
 
 if (!isset($_SESSION["id_user"])) {
-    header("Location: beranda.html");
+    header("Location: index.html");
     exit;
 }
 
 if (($_SESSION["role"] ?? "") !== "admin") {
-    header("Location: beranda.html");
+    header("Location: index.html");
     exit;
 }
 
@@ -297,7 +297,7 @@ if (isset($_GET["logout"])) {
 <aside class="sidebar">
     <div>
         <div class="sidebar-brand">
-            <a href="beranda.html">
+            <a href="index.html">
                 <span class="brand-name">LUMORA</span>
                 <span class="brand-subtitle">Galeri Seni • Workspace</span>
             </a>

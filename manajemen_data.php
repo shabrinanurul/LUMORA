@@ -86,7 +86,7 @@ function h($value)
     <aside class="sidebar">
         <div>
             <div class="sidebar-brand">
-                <a href="beranda.html">
+                <a href="index.html">
                     <span class="brand-name">LUMORA</span>
                     <span class="brand-subtitle">Galeri Seni • Workspace</span>
                 </a>

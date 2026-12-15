@@ -43,7 +43,7 @@ if ($_SESSION["role"] === "admin") {
     exit;
 }
 
-header("Location: beranda.html");
+header("Location: index.html");
 exit;
 
 ?>

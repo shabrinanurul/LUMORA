@@ -1,3 +1,3 @@
 <?php
-header("Location: beranda.html");
+header("Location: index.html");
 exit;
