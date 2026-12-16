@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="../">
 
     <title>Login | Lumora</title>
 
@@ -95,7 +96,7 @@
         </div>
 
         <!-- Login Form -->
-        <form action="proses_login.php" method="POST">
+        <form action="auth/proses_login.php" method="POST">
 
             <input type="hidden" name="redirect" id="redirect">
             <input type="hidden" name="id_karya" id="id_karya">
@@ -174,7 +175,7 @@
 
             <p>
                 Belum memiliki akses digital?
-                <a href="register.html">Registrasi Akun</a>
+                <a href="auth/register.html">Registrasi Akun</a>
             </p>
 
             <a href="index.html" class="gallery-link">

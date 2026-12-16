@@ -10,10 +10,11 @@
         return;
     }
 
-    var fileName = decodeURIComponent(
-        currentLocation.pathname.split("/").pop() || "index.html"
-    );
-    var target = new URL(encodeURIComponent(fileName), projectUrl);
+    var authPathIndex = currentLocation.pathname.lastIndexOf("/auth/");
+    var appPath = authPathIndex >= 0
+        ? currentLocation.pathname.substring(authPathIndex + 1)
+        : decodeURIComponent(currentLocation.pathname.split("/").pop() || "index.html");
+    var target = new URL(appPath.split("/").map(encodeURIComponent).join("/"), projectUrl);
     target.search = currentLocation.search;
     target.hash = currentLocation.hash;
 

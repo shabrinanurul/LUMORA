@@ -2,14 +2,14 @@
 <?php
 session_start();
 
-require_once __DIR__ . "/koneksi.php";
+require_once __DIR__ . "/../config/koneksi.php";
 
 // =====================================
 // CEK AKSES ADMIN
 // =====================================
 
 if (!isset($_SESSION["id_user"]) || $_SESSION["role"] !== "admin") {
-    header("Location: login.html");
+    header("Location: ../auth/login.html");
     exit;
 }
 
@@ -32,7 +32,7 @@ mysqli_stmt_close($stmtAdmin);
 
 if (!$admin) {
     session_destroy();
-    header("Location: login.html");
+    header("Location: ../auth/login.html");
     exit;
 }
 
@@ -299,6 +299,7 @@ mysqli_close($conn);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="../">
 
     <title>Moderasi Seni | LUMORA</title>
 
@@ -347,17 +348,17 @@ mysqli_close($conn);
             <p class="navigation-title">Navigasi Kuratorial</p>
 
             <nav>
-                <a href="dashboard_admin.php" class="sidebar-link">
+                <a href="admin/dashboard_admin.php" class="sidebar-link">
                     <span class="material-symbols-outlined">grid_view</span>
                     <span>Ringkasan</span>
                 </a>
 
-                <a href="moderasi_seni.php" class="sidebar-link active" aria-current="page">
+                <a href="admin/moderasi_seni.php" class="sidebar-link active" aria-current="page">
                     <span class="material-symbols-outlined">verified</span>
                     <span>Moderasi Seni</span>
                 </a>
 
-                <a href="manajemen_data.php" class="sidebar-link">
+                <a href="admin/manajemen_data.php" class="sidebar-link">
                     <span class="material-symbols-outlined">category</span>
                     <span>Kategori &amp; Pengguna</span>
                 </a>
@@ -372,7 +373,7 @@ mysqli_close($conn);
             <small>v2.4 Curatorial</small>
         </div>
 
-        <a href="logout.php" class="logout-link">
+        <a href="auth/logout.php" class="logout-link">
             <span class="material-symbols-outlined">logout</span>
             Keluar ke Galeri Publik
         </a>
@@ -393,7 +394,7 @@ mysqli_close($conn);
         </div>
 
         <div class="header-actions">
-            <a href="dashboard_admin.php" class="header-profile">
+            <a href="admin/dashboard_admin.php" class="header-profile">
                 <span class="material-symbols-outlined">person</span>
             </a>
         </div>
@@ -428,21 +429,21 @@ mysqli_close($conn);
 
         <section class="moderation-tabs">
 
-            <a href="moderasi_seni.php?status=pending"
+            <a href="admin/moderasi_seni.php?status=pending"
                class="moderation-tab <?= $statusAktif === "pending" ? "active" : "" ?>">
                 <span class="material-symbols-outlined">pending_actions</span>
                 Menunggu Persetujuan
                 <span class="tab-count"><?= $totalPending ?></span>
             </a>
 
-            <a href="moderasi_seni.php?status=approved"
+            <a href="admin/moderasi_seni.php?status=approved"
                class="moderation-tab <?= $statusAktif === "approved" ? "active" : "" ?>">
                 <span class="material-symbols-outlined">check_circle</span>
                 Telah Disetujui
                 <span class="tab-count"><?= $totalApproved ?></span>
             </a>
 
-            <a href="moderasi_seni.php?status=rejected"
+            <a href="admin/moderasi_seni.php?status=rejected"
                class="moderation-tab <?= $statusAktif === "rejected" ? "active" : "" ?>">
                 <span class="material-symbols-outlined">rate_review</span>
                 Perlu Revisi
@@ -639,7 +640,7 @@ mysqli_close($conn);
                                 Persetujuan akan mempublikasikan karya ini ke galeri publik Lumora.
                             </p>
 
-                            <form action="proses_moderasi.php" method="POST"
+                            <form action="admin/proses_moderasi.php" method="POST"
                                   class="approval-form"
                                   onsubmit="return confirm('Apakah kamu yakin ingin menyetujui karya ini?');">
 
@@ -676,7 +677,7 @@ mysqli_close($conn);
                                 Tolak / Perlu Revisi Karya
                             </button>
 
-                            <form action="proses_moderasi.php" method="POST"
+                            <form action="admin/proses_moderasi.php" method="POST"
                                   class="revision-form" id="revisionForm" hidden
                                   onsubmit="return confirm('Kirim evaluasi revisi untuk karya ini?');">
                                 <input type="hidden" name="csrf_token"
@@ -778,7 +779,7 @@ mysqli_close($conn);
                     <?php foreach ($daftarKarya as $item): ?>
 
                         <a
-                            href="moderasi_seni.php?status=<?= e($statusAktif) ?>&id=<?= (int) $item["id_karya"] ?>"
+                            href="admin/moderasi_seni.php?status=<?= e($statusAktif) ?>&id=<?= (int) $item["id_karya"] ?>"
                             class="queue-card <?= (int) $item["id_karya"] === (int) $karyaAktif["id_karya"] ? "selected" : "" ?>"
                         >
 
@@ -833,7 +834,7 @@ mysqli_close($conn);
                 </p>
 
                 <?php if ($statusAktif !== "pending"): ?>
-                    <a href="moderasi_seni.php?status=pending">
+                    <a href="admin/moderasi_seni.php?status=pending">
                         Lihat Karya Menunggu
                     </a>
                 <?php endif; ?>

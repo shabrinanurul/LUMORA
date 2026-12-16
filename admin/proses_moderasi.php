@@ -3,11 +3,11 @@
 
 session_start();
 
-require_once __DIR__ . "/koneksi.php";
+require_once __DIR__ . "/../config/koneksi.php";
 
 // Pastikan hanya Admin yang dapat memproses moderasi
 if (!isset($_SESSION["id_user"]) || $_SESSION["role"] !== "admin") {
-    header("Location: login.html");
+    header("Location: ../auth/login.html");
     exit;
 }
 

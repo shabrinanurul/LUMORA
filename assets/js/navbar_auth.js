@@ -1,4 +1,4 @@
-const sessionStatusRequest = fetch("status_sesi.php", {
+const sessionStatusRequest = fetch("auth/status_sesi.php", {
     credentials: "same-origin",
     cache: "no-store",
     headers: { "Accept": "application/json" }
@@ -29,7 +29,7 @@ window.lumoraDetailUrl = function (idKarya) {
 
         return status.authenticated
             ? detailUrl
-            : "login.html?redirect=detail_karya.php&id=" +
+            : "auth/login.html?redirect=detail_karya.php&id=" +
                   encodeURIComponent(artworkId);
     });
 };
@@ -49,7 +49,7 @@ sessionStatusRequest
         const registerLink = actions.querySelector(".register-link");
 
         if (loginLink) {
-            loginLink.href = "logout.php";
+            loginLink.href = "auth/logout.php";
             loginLink.textContent = "Logout";
         }
 

@@ -2,7 +2,7 @@
 
 session_start();
 
-require_once __DIR__ . "/koneksi.php";
+require_once __DIR__ . "/../config/koneksi.php";
 
 function redirectToLogin($error, $redirect = "", $idKarya = "", $role = "")
 {
@@ -122,11 +122,11 @@ $_SESSION["email"] = $user["email"];
 $_SESSION["role"] = $user["role"];
 
 if ($user["role"] === "public") {
-    $destination = "index.html";
+    $destination = "../index.html";
 } elseif ($user["role"] === "artist") {
-    $destination = "dashboard_artist.php";
+    $destination = "../artist/dashboard_artist.php";
 } else {
-    $destination = "dashboard_admin.php";
+    $destination = "../admin/dashboard_admin.php";
 }
 
 header("Location: " . $destination);

@@ -1,10 +1,10 @@
 <?php
 session_start();
 
-require_once __DIR__ . "/koneksi.php";
+require_once __DIR__ . "/../config/koneksi.php";
 
 if (!isset($_SESSION["id_user"])) {
-    header("Location: login.html");
+    header("Location: ../auth/login.html");
     exit;
 }
 
@@ -33,7 +33,7 @@ mysqli_stmt_close($stmtAdmin);
 if (!$admin || $admin["role"] !== "admin" || $admin["status_akun"] !== "aktif") {
     session_unset();
     session_destroy();
-    header("Location: login.html");
+    header("Location: ../auth/login.html");
     exit;
 }
 
@@ -72,6 +72,7 @@ function h($value)
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="../">
     <title>Kategori &amp; Pengguna | Lumora</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -104,15 +105,15 @@ function h($value)
             <div class="sidebar-navigation">
                 <p class="navigation-title">Navigasi Kuratorial</p>
                 <nav>
-                    <a href="dashboard_admin.php" class="sidebar-link">
+                    <a href="admin/dashboard_admin.php" class="sidebar-link">
                         <span class="material-symbols-outlined">grid_view</span>
                         <span>Ringkasan</span>
                     </a>
-                    <a href="moderasi_seni.php" class="sidebar-link">
+                    <a href="admin/moderasi_seni.php" class="sidebar-link">
                         <span class="material-symbols-outlined">verified</span>
                         <span>Moderasi Seni</span>
                     </a>
-                    <a href="manajemen_data.php" class="sidebar-link active" aria-current="page">
+                    <a href="admin/manajemen_data.php" class="sidebar-link active" aria-current="page">
                         <span class="material-symbols-outlined">category</span>
                         <span>Kategori &amp; Pengguna</span>
                     </a>
@@ -125,7 +126,7 @@ function h($value)
                 <span>Arsip Terbuka</span>
                 <small>v2.4 Curatorial</small>
             </div>
-            <a href="logout.php" class="logout-link">
+            <a href="auth/logout.php" class="logout-link">
                 <span class="material-symbols-outlined">logout</span>
                 Keluar ke Galeri Publik
             </a>

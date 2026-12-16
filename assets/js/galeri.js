@@ -173,7 +173,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const artworkId = card.dataset.id;
         modalLoginBtn.dataset.artworkId = artworkId;
         modalLoginBtn.href =
-            "login.html?redirect=detail_karya.php&id=" +
+            "auth/login.html?redirect=detail_karya.php&id=" +
             encodeURIComponent(artworkId);
 
         if (typeof window.lumoraDetailUrl === "function") {

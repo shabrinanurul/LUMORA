@@ -45,7 +45,7 @@ function showPreview(title, artist, image, idKarya) {
     document.getElementById("previewImage").src = image;
 
     document.getElementById("modalLoginBtn").href =
-        "login.html?redirect=detail_karya.php&id=" + encodeURIComponent(idKarya);
+        "auth/login.html?redirect=detail_karya.php&id=" + encodeURIComponent(idKarya);
 
     const modal = document.getElementById("previewModal");
 

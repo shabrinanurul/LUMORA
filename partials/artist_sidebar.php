@@ -34,15 +34,15 @@ $artistSidebarPhoto = trim((string) ($artistSidebarPhoto ?? ""));
         <div class="sidebar-navigation">
             <p class="navigation-title">Navigasi Artist</p>
             <nav>
-                <a href="dashboard_artist.php" class="sidebar-link<?= $artistSidebarActive === "dashboard" ? " active" : "" ?>"<?= $artistSidebarActive === "dashboard" ? ' aria-current="page"' : "" ?>>
+                <a href="artist/dashboard_artist.php" class="sidebar-link<?= $artistSidebarActive === "dashboard" ? " active" : "" ?>"<?= $artistSidebarActive === "dashboard" ? ' aria-current="page"' : "" ?>>
                     <span class="material-symbols-outlined">person</span>
                     <span>Profil</span>
                 </a>
-                <a href="tambah_karya.php" class="sidebar-link<?= $artistSidebarActive === "artworks" ? " active" : "" ?>"<?= $artistSidebarActive === "artworks" ? ' aria-current="page"' : "" ?>>
+                <a href="artist/tambah_karya.php" class="sidebar-link<?= $artistSidebarActive === "artworks" ? " active" : "" ?>"<?= $artistSidebarActive === "artworks" ? ' aria-current="page"' : "" ?>>
                     <span class="material-symbols-outlined">palette</span>
                     <span>Kelola Karya</span>
                 </a>
-                <a href="profil.php" class="sidebar-link<?= $artistSidebarActive === "settings" ? " active" : "" ?>"<?= $artistSidebarActive === "settings" ? ' aria-current="page"' : "" ?>>
+                <a href="artist/profil.php" class="sidebar-link<?= $artistSidebarActive === "settings" ? " active" : "" ?>"<?= $artistSidebarActive === "settings" ? ' aria-current="page"' : "" ?>>
                     <span class="material-symbols-outlined">manage_accounts</span>
                     <span>Pengaturan Profil</span>
                 </a>

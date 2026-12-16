@@ -1,12 +1,12 @@
 
 <?php
 session_start();
-require_once "koneksi.php";
+require_once __DIR__ . "/../config/koneksi.php";
 
 
 // Periksa apakah pengguna sudah login
 if (!isset($_SESSION["id_user"])) {
-    header("Location: login.html");
+    header("Location: ../auth/login.html");
     exit;
 }
 
@@ -198,14 +198,24 @@ if (isset($_POST["simpan_karya"])) {
                     $pesan = "Resolusi gambar minimal 2500 piksel pada sisi terpanjang.";
                 } else {
                     $nama_file = uniqid("karya_", true) . "." . $format_diizinkan[$mime];
+                    $uploadDirectory = __DIR__ . "/../assets/images/karya/";
                     $folder = "assets/images/karya/";
 
-                    if (!is_dir($folder) && !mkdir($folder, 0755, true) && !is_dir($folder)) {
+                    if (
+                        !is_dir($uploadDirectory) &&
+                        !mkdir($uploadDirectory, 0755, true) &&
+                        !is_dir($uploadDirectory)
+                    ) {
                         $pesan = "Folder penyimpanan gambar tidak dapat dibuat.";
                     } else {
                         $lokasi = $folder . $nama_file;
 
-                        if (!move_uploaded_file($file["tmp_name"], $lokasi)) {
+                        if (
+                            !move_uploaded_file(
+                                $file["tmp_name"],
+                                $uploadDirectory . $nama_file
+                            )
+                        ) {
                             $lokasi = null;
                             $pesan = "Gagal mengunggah gambar.";
                         }
@@ -347,6 +357,7 @@ $nilaiForm = $_SERVER["REQUEST_METHOD"] === "POST"
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="../">
 
     <title>Unggah Karya | LUMORA</title>
 
@@ -368,7 +379,7 @@ $nilaiForm = $_SERVER["REQUEST_METHOD"] === "POST"
     $artistSidebarName = $user["nama"];
     $artistSidebarPhoto = $user["foto_profil"] ?? "";
     $artistSidebarActive = "artworks";
-    require __DIR__ . "/partials/artist_sidebar.php";
+    require __DIR__ . "/../partials/artist_sidebar.php";
     ?>
 
 
@@ -385,7 +396,7 @@ $nilaiForm = $_SERVER["REQUEST_METHOD"] === "POST"
             <div class="topbar-actions">
                 <span class="material-symbols-outlined">notifications</span>
 
-                <a href="#form-karya" class="top-upload">
+                <a href="artist/tambah_karya.php#form-karya" class="top-upload">
                     + Unggah Karya
                 </a>
 

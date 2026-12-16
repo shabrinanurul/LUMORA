@@ -11,13 +11,13 @@ if (!is_string($id_karya) || !ctype_digit($id_karya) || (int) $id_karya < 1) {
 
 if (!isset($_SESSION["id_user"])) {
     header(
-        "Location: login.html?redirect=detail_karya.php&id=" .
+        "Location: auth/login.html?redirect=detail_karya.php&id=" .
         urlencode($id_karya)
     );
     exit;
 }
 
-require_once __DIR__ . "/koneksi.php";
+require_once __DIR__ . "/config/koneksi.php";
 
 // Ambil data karya, seniman, dan kategori
 $sql = "SELECT
@@ -149,7 +149,7 @@ if ($bioSeniman === "") {
             </nav>
 
             <div class="nav-action">
-                <a href="logout.php" class="login-link">Logout</a>
+                <a href="auth/logout.php" class="login-link">Logout</a>
             </div>
         </div>
     </header>

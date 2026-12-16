@@ -2,7 +2,7 @@
 
 session_start();
 
-require_once "koneksi.php";
+require_once __DIR__ . "/../config/koneksi.php";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
@@ -91,8 +91,8 @@ if (mysqli_stmt_execute($query)) {
     $_SESSION["nama"] = $nama;
 
     $destination = $role === "artist"
-        ? "dashboard_artist.php"
-        : "index.html";
+        ? "../artist/dashboard_artist.php"
+        : "../index.html";
 
     mysqli_stmt_close($query);
     mysqli_close($conn);

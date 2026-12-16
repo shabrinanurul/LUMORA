@@ -2,7 +2,7 @@
 session_start();
 
 if (!isset($_SESSION["id_user"]) || $_SESSION["role"] !== "public") {
-    header("Location: login.html");
+    header("Location: auth/login.html");
     exit;
 }
 ?>
@@ -23,7 +23,7 @@ if (!isset($_SESSION["id_user"]) || $_SESSION["role"] !== "public") {
 
     <p>Anda login sebagai Public.</p>
 
-    <a href="logout.php">Logout</a>
+    <a href="auth/logout.php">Logout</a>
 
 </body>
 </html>

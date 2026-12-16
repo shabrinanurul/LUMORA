@@ -25,7 +25,7 @@ if (!isset($_SESSION["id_user"])) {
 if ($_SESSION["role"] === "public") {
 
     header(
-        "Location: detail_karya.php?id=" .
+        "Location: ../detail_karya.php?id=" .
         urlencode($id_karya)
     );
 
@@ -34,16 +34,16 @@ if ($_SESSION["role"] === "public") {
 
 // Jika bukan public, arahkan sesuai role
 if ($_SESSION["role"] === "artist") {
-    header("Location: dashboard_artist.php");
+    header("Location: ../artist/dashboard_artist.php");
     exit;
 }
 
 if ($_SESSION["role"] === "admin") {
-    header("Location: dashboard_admin.php");
+    header("Location: ../admin/dashboard_admin.php");
     exit;
 }
 
-header("Location: index.html");
+header("Location: ../index.html");
 exit;
 
 ?>

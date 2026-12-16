@@ -10,8 +10,8 @@
             <a href="panduan_kurasi.html">Panduan Kurasi</a>
         </nav>
         <div class="nav-action">
-            <a href="login.html" class="login-link">Login</a>
-            <a href="register.html" class="register-link">Daftar</a>
+            <a href="auth/login.html" class="login-link">Login</a>
+            <a href="auth/register.html" class="register-link">Daftar</a>
         </div>
     </div>
 </header><main class="w-full bg-surface min-h-[calc(100vh-20rem)]"><div class="flex flex-col w-full">
@@ -304,7 +304,7 @@
 </div>
 </div>
 <div class="pt-space-lg flex flex-col gap-space-xs">
-<a id="modal-detail-link" class="w-full py-3 bg-primary text-on-primary font-label-lg text-label-lg rounded-DEFAULT text-center hover:bg-surface-container-highest hover:text-on-surface transition-colors" href="login.html">
+<a id="modal-detail-link" class="w-full py-3 bg-primary text-on-primary font-label-lg text-label-lg rounded-DEFAULT text-center hover:bg-surface-container-highest hover:text-on-surface transition-colors" href="auth/login.html">
             <span class="material-symbols-outlined text-[16px] align-middle">lock</span>
             Lihat Detail
           </a>
@@ -329,7 +329,7 @@
       const artworkId = String(idKarya || '1');
       detailLink.dataset.artworkId = artworkId;
       detailLink.href =
-        'login.html?redirect=detail_karya.php&id=' +
+        'auth/login.html?redirect=detail_karya.php&id=' +
         encodeURIComponent(artworkId);
 
       if (typeof window.lumoraDetailUrl === 'function') {

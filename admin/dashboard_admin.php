@@ -2,19 +2,19 @@
 <?php
 session_start();
 
-require_once __DIR__ . "/koneksi.php";
+require_once __DIR__ . "/../config/koneksi.php";
 
 // =====================================
 // CEK HAK AKSES ADMIN
 // =====================================
 
 if (!isset($_SESSION["id_user"])) {
-    header("Location: index.html");
+    header("Location: ../index.html");
     exit;
 }
 
 if (($_SESSION["role"] ?? "") !== "admin") {
-    header("Location: index.html");
+    header("Location: ../index.html");
     exit;
 }
 
@@ -39,7 +39,7 @@ mysqli_stmt_close($stmtAdmin);
 if (!$admin || $admin["role"] !== "admin" || $admin["status_akun"] !== "aktif") {
     session_unset();
     session_destroy();
-    header("Location: ../login.html");
+    header("Location: ../auth/login.html");
     exit;
 }
 
@@ -262,7 +262,7 @@ if (isset($_GET["logout"])) {
     session_unset();
     session_destroy();
 
-    header("Location: ../login.html");
+    header("Location: ../auth/login.html");
     exit;
 }
 ?>
@@ -272,6 +272,7 @@ if (isset($_GET["logout"])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="../">
 
     <title>Dashboard Admin | LUMORA</title>
 
@@ -316,15 +317,15 @@ if (isset($_GET["logout"])) {
         <div class="sidebar-navigation">
             <p class="navigation-title">Navigasi Kuratorial</p>
             <nav>
-                <a href="dashboard_admin.php" class="sidebar-link active" aria-current="page">
+                <a href="admin/dashboard_admin.php" class="sidebar-link active" aria-current="page">
                     <span class="material-symbols-outlined">grid_view</span>
                     <span>Ringkasan</span>
                 </a>
-                <a href="moderasi_seni.php" class="sidebar-link">
+                <a href="admin/moderasi_seni.php" class="sidebar-link">
                     <span class="material-symbols-outlined">verified</span>
                     <span>Moderasi Seni</span>
                 </a>
-                <a href="manajemen_data.php" class="sidebar-link">
+                <a href="admin/manajemen_data.php" class="sidebar-link">
                     <span class="material-symbols-outlined">category</span>
                     <span>Kategori &amp; Pengguna</span>
                 </a>
@@ -338,7 +339,7 @@ if (isset($_GET["logout"])) {
             <span>Arsip Terbuka</span>
             <small>v2.4 Curatorial</small>
         </div>
-        <a href="logout.php" class="logout-link">
+        <a href="auth/logout.php" class="logout-link">
             <span class="material-symbols-outlined">logout</span>
             Keluar ke Galeri Publik
         </a>
@@ -363,7 +364,7 @@ if (isset($_GET["logout"])) {
 
         <div class="flex items-center gap-4">
 
-            <a href="moderasi_seni.php" class="relative p-2 rounded-lg hover:bg-stone-100">
+            <a href="admin/moderasi_seni.php" class="relative p-2 rounded-lg hover:bg-stone-100">
                 <span class="material-symbols-outlined">notifications</span>
 
                 <?php if ($totalPending > 0): ?>
@@ -371,7 +372,7 @@ if (isset($_GET["logout"])) {
                 <?php endif; ?>
             </a>
 
-            <a href="moderasi_seni.php"
+            <a href="admin/moderasi_seni.php"
                class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-black text-white hover:bg-stone-800 transition text-xs font-semibold">
 
                 <span class="material-symbols-outlined text-lg">add</span>
@@ -486,7 +487,7 @@ if (isset($_GET["logout"])) {
 
                     <p class="text-xs text-stone-500 mt-1">Karya menunggu moderasi</p>
 
-                    <a href="moderasi_seni.php"
+                    <a href="admin/moderasi_seni.php"
                        class="mt-4 p-3 bg-red-50 rounded-lg flex justify-between items-center text-xs text-red-800">
                         <span>Buka antrean moderasi</span>
                         <span class="material-symbols-outlined text-base">arrow_forward</span>
@@ -509,7 +510,7 @@ if (isset($_GET["logout"])) {
 
                     <p class="text-xs text-stone-500 mt-1">Kategori terdaftar</p>
 
-                    <a href="manajemen_data.php#kategori-karya"
+                    <a href="admin/manajemen_data.php#kategori-karya"
                        class="mt-4 p-3 bg-stone-100 rounded-lg flex justify-between items-center text-xs">
                         <span>Kelola kategori</span>
                         <span class="material-symbols-outlined text-base">arrow_forward</span>
@@ -534,22 +535,22 @@ if (isset($_GET["logout"])) {
 
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
 
-                    <a href="moderasi_seni.php" class="quick-action dark">
+                    <a href="admin/moderasi_seni.php" class="quick-action dark">
                         <span class="material-symbols-outlined">checklist</span>
                         <span>Moderasi (<?= $totalPending; ?>)</span>
                     </a>
 
-                    <a href="manajemen_data.php#pengguna" class="quick-action">
+                    <a href="admin/manajemen_data.php#pengguna" class="quick-action">
                         <span class="material-symbols-outlined">manage_accounts</span>
                         <span>Akun Pengguna</span>
                     </a>
 
-                    <a href="manajemen_data.php#kategori-karya" class="quick-action">
+                    <a href="admin/manajemen_data.php#kategori-karya" class="quick-action">
                         <span class="material-symbols-outlined">new_label</span>
                         <span>Kategori</span>
                     </a>
 
-                    <a href="moderasi_seni.php#daftar-karya" class="quick-action">
+                    <a href="admin/moderasi_seni.php#daftar-karya" class="quick-action">
                         <span class="material-symbols-outlined">palette</span>
                         <span>Kelola Karya</span>
                     </a>
@@ -575,7 +576,7 @@ if (isset($_GET["logout"])) {
                     </p>
                 </div>
 
-                <a href="moderasi_seni.php" class="text-xs font-semibold hover:underline">
+                <a href="admin/moderasi_seni.php" class="text-xs font-semibold hover:underline">
                     Buka Seluruh Antrean (<?= $totalPending; ?>)
                     <span class="material-symbols-outlined text-sm align-middle">chevron_right</span>
                 </a>
@@ -644,7 +645,7 @@ if (isset($_GET["logout"])) {
                                 </td>
 
                                 <td class="py-4 px-4">
-                                    <a href="moderasi_seni.php?id=<?= (int) $karya["id_karya"]; ?>"
+                                    <a href="admin/moderasi_seni.php?id=<?= (int) $karya["id_karya"]; ?>"
                                        class="inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-black text-white text-xs hover:bg-stone-700">
                                         Tinjau
                                         <span class="material-symbols-outlined text-sm">arrow_forward</span>

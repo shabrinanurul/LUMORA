@@ -2,7 +2,7 @@
 
 session_start();
 
-require_once __DIR__ . "/koneksi.php";
+require_once __DIR__ . "/../config/koneksi.php";
 
 if (!in_array($_SERVER["REMOTE_ADDR"] ?? "", ["127.0.0.1", "::1"], true)) {
     http_response_code(403);
@@ -125,6 +125,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="../">
     <title>Pengaturan Akun Admin | Lumora</title>
 </head>
 <body>
@@ -157,7 +158,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             <button type="submit">Simpan password admin</button>
         </form>
 
-        <p><a href="login.html">Kembali ke halaman login</a></p>
+        <p><a href="auth/login.html">Kembali ke halaman login</a></p>
     </main>
 </body>
 </html>

@@ -2,14 +2,14 @@
 <?php
 session_start();
 
-require_once __DIR__ . "/koneksi.php";
+require_once __DIR__ . "/../config/koneksi.php";
 
 // Pastikan pengguna sudah login dan memiliki role artist
 if (
     !isset($_SESSION["id_user"]) ||
     ($_SESSION["role"] ?? "") !== "artist"
 ) {
-    header("Location: login.html");
+    header("Location: ../auth/login.html");
     exit;
 }
 
@@ -46,7 +46,7 @@ if (
     $user["role"] !== "artist" ||
     ($user["status_akun"] ?? "") !== "aktif"
 ) {
-    header("Location: login.html");
+    header("Location: ../auth/login.html");
     exit;
 }
 
@@ -102,7 +102,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     $tipe_pesan = "error";
 
                 } else {
-                    $folder = __DIR__ . "/assets/images/profil/";
+                    $folder = __DIR__ . "/../assets/images/profil/";
 
                     if (!is_dir($folder)) {
                         mkdir($folder, 0755, true);
@@ -212,6 +212,7 @@ $fotoProfil = trim((string) ($user["foto_profil"] ?? ""));
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="../">
     <title>Pengaturan Profil | LUMORA</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -228,13 +229,13 @@ $fotoProfil = trim((string) ($user["foto_profil"] ?? ""));
 $artistSidebarName = $user["nama"];
 $artistSidebarPhoto = $fotoProfil;
 $artistSidebarActive = "settings";
-require __DIR__ . "/partials/artist_sidebar.php";
+require __DIR__ . "/../partials/artist_sidebar.php";
 ?>
 
 <main class="admin-main main-area">
     <header class="topbar">
         <span>PORTAL / PENGATURAN PROFIL</span>
-        <a href="dashboard_artist.php" class="back-btn">Kembali ke Dashboard</a>
+        <a href="artist/dashboard_artist.php" class="back-btn">Kembali ke Dashboard</a>
     </header>
 
     <div class="content">
@@ -330,7 +331,7 @@ require __DIR__ . "/partials/artist_sidebar.php";
                 </div>
 
                 <div class="form-actions">
-                    <a href="dashboard_artist.php" class="cancel-btn">Batal</a>
+                    <a href="artist/dashboard_artist.php" class="cancel-btn">Batal</a>
                     <button type="submit" class="save-btn">Simpan Perubahan</button>
                 </div>
             </section>

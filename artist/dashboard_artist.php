@@ -2,14 +2,14 @@
 <?php
 session_start();
 
-require_once __DIR__ . "/koneksi.php";
+require_once __DIR__ . "/../config/koneksi.php";
 
 // =====================================
 // CEK LOGIN
 // =====================================
 
 if (!isset($_SESSION['id_user'])) {
-    header("Location: login.html");
+    header("Location: ../auth/login.html");
     exit;
 }
 
@@ -38,7 +38,7 @@ $resultUser = mysqli_stmt_get_result($queryUser);
 $artist = mysqli_fetch_assoc($resultUser);
 
 if (!$artist || $artist['role'] !== 'artist' || $artist['status_akun'] !== 'aktif') {
-    header("Location: login.html");
+    header("Location: ../auth/login.html");
     exit;
 }
 
@@ -165,6 +165,7 @@ $resultKarya = mysqli_stmt_get_result($queryKarya);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="../">
 
     <title>Dashboard Artist | LUMORA</title>
 
@@ -188,7 +189,7 @@ $resultKarya = mysqli_stmt_get_result($queryKarya);
 $artistSidebarName = $artist["nama"];
 $artistSidebarPhoto = $artist["foto_profil"] ?? "";
 $artistSidebarActive = "dashboard";
-require __DIR__ . "/partials/artist_sidebar.php";
+require __DIR__ . "/../partials/artist_sidebar.php";
 ?>
 
 
@@ -211,12 +212,12 @@ require __DIR__ . "/partials/artist_sidebar.php";
                 <span class="notification-dot"></span>
             </button>
 
-            <a href="tambah_karya.php" class="upload-button">
+            <a href="artist/tambah_karya.php" class="upload-button">
                 <span class="material-symbols-outlined">add</span>
                 Unggah Karya
             </a>
 
-            <a href="profil.php" class="topbar-avatar">
+            <a href="artist/profil.php" class="topbar-avatar">
                 <span class="material-symbols-outlined">person</span>
             </a>
 
@@ -267,7 +268,7 @@ require __DIR__ . "/partials/artist_sidebar.php";
 
             <div class="profile-buttons">
 
-                <a href="profil.php" class="edit-profile-button">
+                <a href="artist/profil.php" class="edit-profile-button">
                     <span class="material-symbols-outlined">edit</span>
                     Edit Profil
                 </a>
@@ -399,7 +400,7 @@ require __DIR__ . "/partials/artist_sidebar.php";
                         <h2>Koleksi Karyaku</h2>
                     </div>
 
-                    <a href="tambah_karya.php">Kelola Karya</a>
+                    <a href="artist/tambah_karya.php">Kelola Karya</a>
 
                 </div>
 
@@ -480,11 +481,11 @@ require __DIR__ . "/partials/artist_sidebar.php";
                                     <a href="detail_karya.php?id=<?= $idKarya ?>">Lihat</a>
                                 <?php endif; ?>
 
-                                <a class="edit-artwork-action" href="tambah_karya.php?edit=<?= $idKarya ?>">
+                                <a class="edit-artwork-action" href="artist/tambah_karya.php?edit=<?= $idKarya ?>">
                                     Edit
                                 </a>
 
-                                <form method="POST" action="dashboard_artist.php" class="delete-artwork-form"
+                                <form method="POST" action="artist/dashboard_artist.php" class="delete-artwork-form"
                                       onsubmit="return confirm('Yakin ingin menghapus karya ini?');">
                                     <input type="hidden" name="csrf_token"
                                            value="<?= htmlspecialchars($_SESSION["csrf_artist"], ENT_QUOTES, "UTF-8") ?>">
@@ -513,7 +514,7 @@ require __DIR__ . "/partials/artist_sidebar.php";
 
                         <p>Mulai unggah karya pertamamu ke galeri LUMORA.</p>
 
-                        <a href="tambah_karya.php" class="add-artwork-button">
+                        <a href="artist/tambah_karya.php" class="add-artwork-button">
                             Tambah Karya
                         </a>
 
@@ -640,7 +641,7 @@ require __DIR__ . "/partials/artist_sidebar.php";
                             Jadikan kreativitasmu bagian dari koleksi seni digital LUMORA.
                         </span>
 
-                        <a href="tambah_karya.php">
+                        <a href="artist/tambah_karya.php">
                             <span class="material-symbols-outlined">add</span>
                             Unggah Karya Sekarang
                         </a>
